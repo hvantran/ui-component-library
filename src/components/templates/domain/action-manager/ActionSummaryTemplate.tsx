@@ -88,7 +88,7 @@ export const ActionSummaryTemplate = <T extends Record<string, any> = any>({
   return (
     <div
       role="main"
-      className={cn('w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 font-sans', className)}
+      className={cn('w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 font-sans', className)}
     >
       {statusFilterBarProps ? (
         <>
