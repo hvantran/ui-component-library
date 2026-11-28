@@ -33,7 +33,7 @@ export const WizardCreationTemplate: React.FC<WizardCreationTemplateProps> = ({
   return (
     <div
       role="main"
-      className={cn('w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 font-sans', className)}
+      className={cn('w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 font-sans', className)}
     >
       <PageHeader
         title={pageTitle}

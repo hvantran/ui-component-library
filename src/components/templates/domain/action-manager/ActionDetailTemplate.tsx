@@ -22,7 +22,7 @@ export const ActionDetailTemplate: React.FC<ActionDetailTemplateProps> = ({
     <>
       <EntityDetailTemplate pageTitle={pageTitle} {...props} />
       {jobsTableProps && (
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 font-sans -mt-4">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pb-12 font-sans -mt-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
             <div>
               <h2 className="text-lg font-semibold text-secondary-900 dark:text-white flex items-center gap-2">
