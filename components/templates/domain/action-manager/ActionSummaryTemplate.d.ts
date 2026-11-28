@@ -1,21 +1,30 @@
 import { default as React } from '../../../../../node_modules/react';
 import { GenericActionMetadata, SpeedDialActionMetadata } from '../../../../types/metadata';
 import { BreadcrumbItem } from '../../../molecules/Breadcrumbs';
+import { ActionManagerCardGridProps } from '../../../organisms/ActionManagerCardGrid';
+import { ActionManagerStatusFilterBarProps } from '../../../organisms/ActionManagerStatusFilterBar';
+import { ActionManagerWorkspaceProps } from '../../../organisms/ActionManagerWorkspace';
 import { DataTableProps } from '../../../organisms/DataTable';
 import { BoardViewProps } from '../../../organisms/BoardView';
+export type ActionSummaryViewMode = 'workspace' | 'grid' | 'board' | 'list';
 export interface ActionSummaryTemplateProps<T = any> {
     pageTitle?: string;
+    pageSubtitle?: string;
     breadcrumbs?: BreadcrumbItem[];
     headerActions?: GenericActionMetadata[];
     tableProps: DataTableProps<T>;
     boardProps?: BoardViewProps;
-    defaultViewMode?: 'board' | 'list';
-    onViewModeChange?: (mode: 'board' | 'list') => void;
+    workspaceProps?: ActionManagerWorkspaceProps;
+    gridProps?: ActionManagerCardGridProps;
+    statusFilterBarProps?: ActionManagerStatusFilterBarProps;
+    viewMode?: ActionSummaryViewMode;
+    defaultViewMode?: ActionSummaryViewMode;
+    onViewModeChange?: (mode: ActionSummaryViewMode) => void;
     floatingActions?: SpeedDialActionMetadata[];
     className?: string;
 }
 export declare const ActionSummaryTemplate: {
-    <T extends Record<string, any> = any>({ pageTitle, breadcrumbs, headerActions, tableProps, boardProps, defaultViewMode, onViewModeChange, floatingActions, className, }: ActionSummaryTemplateProps<T>): React.JSX.Element;
+    <T extends Record<string, any> = any>({ pageTitle, pageSubtitle, breadcrumbs, headerActions, tableProps, boardProps, workspaceProps, gridProps, statusFilterBarProps, viewMode: controlledViewMode, defaultViewMode, onViewModeChange, floatingActions, className, }: ActionSummaryTemplateProps<T>): React.JSX.Element;
     displayName: string;
 };
 export default ActionSummaryTemplate;

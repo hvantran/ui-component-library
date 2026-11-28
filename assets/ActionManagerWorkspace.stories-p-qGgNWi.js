@@ -1,0 +1,25 @@
+import{j as m}from"./jsx-runtime-DFAAy_2V.js";import{r as p}from"./index-Bc2G9s8g.js";import{A as a}from"./ActionManagerWorkspace-gC_hpAAd.js";import"./cn-DOIGBiOF.js";import"./Skeleton-BFTnpoLa.js";import"./Spinner-C2aUPMhl.js";import"./EmptyState-D1RQUAPS.js";import"./createLucideIcon-B_AfoRjS.js";import"./SearchBar-BWr813Dc.js";import"./search-BA6qmz_L.js";import"./x-DiakLl4d.js";import"./ActionManagerCard-BjgyHBbO.js";import"./ProgressBar-COXiRCBm.js";import"./trash-2-DVbRFama.js";import"./circle-CC71eJpj.js";import"./circle-check-big-_47MqO2-.js";import"./star-B-_-sMi4.js";import"./rotate-ccw-BEUduWBi.js";import"./download-BiTzWxBw.js";import"./arrow-right-DkUy8Jrt.js";const F={title:"Organisms/ActionManagerWorkspace",component:a,tags:["autodocs"],parameters:{layout:"padded"}},t=[{hash:"e94c8b2a",name:"Lazada Price Poller",status:"ACTIVE",numberOfJobs:142,numberOfSuccessJobs:139,numberOfFailureJobs:3,numberOfPendingJobs:0,numberOfScheduleJobs:1,createdAt:17e8,isFavorite:!0,description:"Monitors electronic product prices and notifies Slack channel."},{hash:"a71f3c09",name:"Hasaki Deal Scraper",status:"PAUSED",numberOfJobs:48,numberOfSuccessJobs:36,numberOfFailureJobs:12,numberOfPendingJobs:0,numberOfScheduleJobs:0,createdAt:17e8}],e={render:()=>{const[r,c]=p.useState(t[0].hash);return m.jsx(a,{actions:t,selectedHash:r,onSelectAction:i=>c(i.hash),onOpenDetail:()=>{},recentJobs:[{hash:"j-1",name:"job-sync-10294",status:"ACTIVE",executionStatus:"SUCCESS",startedAt:17e8},{hash:"j-2",name:"job-sync-10293",status:"ACTIVE",executionStatus:"FAILED",startedAt:169999e4}],callbacks:{onToggleFavorite:()=>{},onPause:()=>{},onRestore:()=>{},onArchive:()=>{},onExport:()=>{},onDelete:()=>{}}})}};var s,n,o;e.parameters={...e.parameters,docs:{...(s=e.parameters)==null?void 0:s.docs,source:{originalSource:`{
+  render: () => {
+    const [selectedHash, setSelectedHash] = useState(sampleActions[0].hash);
+    return <ActionManagerWorkspace actions={sampleActions} selectedHash={selectedHash} onSelectAction={a => setSelectedHash(a.hash)} onOpenDetail={() => {}} recentJobs={[{
+      hash: 'j-1',
+      name: 'job-sync-10294',
+      status: 'ACTIVE',
+      executionStatus: 'SUCCESS',
+      startedAt: 1700000000
+    }, {
+      hash: 'j-2',
+      name: 'job-sync-10293',
+      status: 'ACTIVE',
+      executionStatus: 'FAILED',
+      startedAt: 1699990000
+    }]} callbacks={{
+      onToggleFavorite: () => {},
+      onPause: () => {},
+      onRestore: () => {},
+      onArchive: () => {},
+      onExport: () => {},
+      onDelete: () => {}
+    }} />;
+  }
+}`,...(o=(n=e.parameters)==null?void 0:n.docs)==null?void 0:o.source}}};const P=["Interactive"];export{e as Interactive,P as __namedExportsOrder,F as default};
