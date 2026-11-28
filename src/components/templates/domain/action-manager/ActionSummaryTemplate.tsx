@@ -25,6 +25,7 @@ export type ActionSummaryViewMode = 'workspace' | 'grid' | 'board' | 'list';
 
 export interface ActionSummaryTemplateProps<T = any> {
   pageTitle?: string;
+  pageSubtitle?: string;
   breadcrumbs?: BreadcrumbItem[];
   headerActions?: GenericActionMetadata[];
   tableProps: DataTableProps<T>;
@@ -46,6 +47,7 @@ const legacyBoardModes: ViewModeOption<ActionSummaryViewMode>[] = [
 
 export const ActionSummaryTemplate = <T extends Record<string, any> = any>({
   pageTitle = 'Action Summary',
+  pageSubtitle,
   breadcrumbs,
   headerActions,
   tableProps,
@@ -88,7 +90,13 @@ export const ActionSummaryTemplate = <T extends Record<string, any> = any>({
       className={cn('w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 font-sans', className)}
     >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
-        <PageHeader title={pageTitle} breadcrumbs={breadcrumbs} actions={headerActions} />
+        <PageHeader
+          title={pageTitle}
+          subtitle={pageSubtitle}
+          breadcrumbs={breadcrumbs}
+          actions={headerActions}
+          className="mb-0 pb-0 border-b-0"
+        />
         {(boardProps || hasModernViews) && (
           <div className="shrink-0 self-start sm:self-center">
             <ViewModeToggle mode={viewMode} modes={availableModes} onChange={handleToggle} />

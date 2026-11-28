@@ -15,6 +15,7 @@ export interface ActionManagerCardGridProps {
   loading?: boolean;
   onActionClick?: (action: ActionManagerActionItem) => void;
   callbacks?: ActionManagerLifecycleCallbacks;
+  showSearch?: boolean;
   searchText?: string;
   onSearchChange?: (value: string) => void;
   emptyTitle?: string;
@@ -31,6 +32,7 @@ export const ActionManagerCardGrid: React.FC<ActionManagerCardGridProps> = ({
   loading = false,
   onActionClick,
   callbacks,
+  showSearch = true,
   searchText,
   onSearchChange,
   emptyTitle = 'No actions found',
@@ -41,17 +43,29 @@ export const ActionManagerCardGrid: React.FC<ActionManagerCardGridProps> = ({
   onPageChange,
   className,
 }) => {
-  const totalElements = totalCount ?? actions.length;
+  const [internalSearch, setInternalSearch] = React.useState('');
+  const effectiveSearch = searchText !== undefined ? searchText : internalSearch;
+  const handleSearchChange = onSearchChange ?? setInternalSearch;
+
+  const visibleActions = React.useMemo(() => {
+    if (onSearchChange || !effectiveSearch.trim()) return actions;
+    const q = effectiveSearch.trim().toLowerCase();
+    return actions.filter(
+      (a) => a.name.toLowerCase().includes(q) || a.hash.toLowerCase().includes(q)
+    );
+  }, [actions, effectiveSearch, onSearchChange]);
+
+  const totalElements = totalCount ?? visibleActions.length;
 
   return (
     <div className={cn('space-y-4 font-sans', className)}>
-      {(onSearchChange !== undefined || totalCount !== undefined) && (
+      {(showSearch || totalCount !== undefined) && (
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          {onSearchChange !== undefined && (
+          {showSearch && (
             <div className="w-full sm:w-72">
               <SearchBar
-                value={searchText ?? ''}
-                onChange={onSearchChange}
+                value={effectiveSearch}
+                onChange={handleSearchChange}
                 placeholder="Filter actions..."
               />
             </div>
@@ -70,13 +84,13 @@ export const ActionManagerCardGrid: React.FC<ActionManagerCardGridProps> = ({
             <Skeleton key={idx} className="h-56 rounded-2xl" />
           ))}
         </div>
-      ) : actions.length === 0 ? (
+      ) : visibleActions.length === 0 ? (
         <div className="bg-surface-card-light dark:bg-surface-card-dark rounded-2xl border border-secondary-200 dark:border-secondary-800 p-8">
           <EmptyState title={emptyTitle} description={emptyDescription} />
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {actions.map((action) => (
+          {visibleActions.map((action) => (
             <ActionManagerCard
               key={action.hash}
               action={action}

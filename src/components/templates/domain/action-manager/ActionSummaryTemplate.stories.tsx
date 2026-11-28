@@ -96,7 +96,8 @@ export const ListMode: Story = {
 export const WorkspaceAndGridMode: Story = {
   render: () => (
     <ActionSummaryTemplate
-      pageTitle="Action Status Monitor"
+      pageTitle="Actions"
+      pageSubtitle="Manage action lifecycles, monitor job health, and trigger runs."
       breadcrumbs={[{ label: 'Actions', href: '#' }, { label: 'Summary' }]}
       defaultViewMode="workspace"
       statusFilterBarProps={{

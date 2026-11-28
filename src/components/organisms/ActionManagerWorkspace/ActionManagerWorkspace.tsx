@@ -26,6 +26,7 @@ export interface ActionManagerWorkspaceProps {
   recentJobsLoading?: boolean;
   onJobClick?: (job: ActionManagerRecentJob, action: ActionManagerActionItem) => void;
   loading?: boolean;
+  showSearch?: boolean;
   searchText?: string;
   onSearchChange?: (value: string) => void;
   className?: string;
@@ -41,12 +42,26 @@ export const ActionManagerWorkspace: React.FC<ActionManagerWorkspaceProps> = ({
   recentJobsLoading = false,
   onJobClick,
   loading = false,
+  showSearch = true,
   searchText,
   onSearchChange,
   className,
 }) => {
+  const [internalSearch, setInternalSearch] = React.useState('');
+  const effectiveSearch = searchText !== undefined ? searchText : internalSearch;
+  const handleSearchChange = onSearchChange ?? setInternalSearch;
+
+  const visibleActions = React.useMemo(() => {
+    if (onSearchChange || !effectiveSearch.trim()) return actions;
+    const q = effectiveSearch.trim().toLowerCase();
+    return actions.filter(
+      (a) => a.name.toLowerCase().includes(q) || a.hash.toLowerCase().includes(q)
+    );
+  }, [actions, effectiveSearch, onSearchChange]);
+
   const selected =
-    actions.find((a) => a.hash === selectedHash) || (actions.length > 0 ? actions[0] : undefined);
+    visibleActions.find((a) => a.hash === selectedHash) ||
+    (visibleActions.length > 0 ? visibleActions[0] : undefined);
 
   const renderStatusBadge = (statusStr: string) => {
     const key = (statusStr as ActionManagerStatus) in ACTION_STATUS_META
@@ -71,11 +86,11 @@ export const ActionManagerWorkspace: React.FC<ActionManagerWorkspaceProps> = ({
     <div className={cn('grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[560px] font-sans', className)}>
       {/* Left: Master List */}
       <div className="lg:col-span-5 bg-surface-card-light dark:bg-surface-card-dark border border-secondary-200 dark:border-secondary-800 rounded-2xl p-4 flex flex-col">
-        {onSearchChange !== undefined && (
+        {showSearch && (
           <div className="pb-3 border-b border-secondary-100 dark:border-secondary-800">
             <SearchBar
-              value={searchText ?? ''}
-              onChange={onSearchChange}
+              value={effectiveSearch}
+              onChange={handleSearchChange}
               placeholder="Search actions by name or hash..."
             />
           </div>
@@ -88,12 +103,12 @@ export const ActionManagerWorkspace: React.FC<ActionManagerWorkspaceProps> = ({
                 <Skeleton key={idx} className="h-16 rounded-xl" />
               ))}
             </div>
-          ) : actions.length === 0 ? (
+          ) : visibleActions.length === 0 ? (
             <div className="py-10">
               <EmptyState title="No actions found" description="Try another filter or search query." />
             </div>
           ) : (
-            actions.map((action) => {
+            visibleActions.map((action) => {
               const isSelected = selected?.hash === action.hash;
               const key = (action.status as ActionManagerStatus) in ACTION_STATUS_META
                 ? (action.status as ActionManagerStatus)
