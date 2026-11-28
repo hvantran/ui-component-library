@@ -6,6 +6,7 @@ import { Breadcrumbs, BreadcrumbItem } from '../../molecules/Breadcrumbs';
 
 export interface PageHeaderProps {
   title: string;
+  subtitle?: string;
   breadcrumbs?: BreadcrumbItem[];
   actions?: GenericActionMetadata[];
   className?: string;
@@ -13,6 +14,7 @@ export interface PageHeaderProps {
 
 export const PageHeader: React.FC<PageHeaderProps> = ({
   title,
+  subtitle,
   breadcrumbs,
   actions = [],
   className,
@@ -23,9 +25,16 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         <Breadcrumbs items={breadcrumbs} />
       )}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold tracking-tight text-secondary-900 dark:text-white font-sans">
-          {title}
-        </h1>
+        <div className="flex flex-col gap-1">
+          <h1 className="text-2xl font-bold tracking-tight text-secondary-900 dark:text-white font-sans">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="text-xs text-secondary-500 dark:text-secondary-400 font-sans">
+              {subtitle}
+            </p>
+          )}
+        </div>
         {actions.length > 0 && (
           <div className="flex items-center gap-2">
             {actions.map((act) => (
