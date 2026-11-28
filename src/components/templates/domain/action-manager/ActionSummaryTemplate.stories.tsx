@@ -59,6 +59,83 @@ export const BoardMode: Story = {
   ),
 };
 
+export const WorkspaceAndGridMode: Story = {
+  render: () => (
+    <ActionSummaryTemplate
+      pageTitle="Action Status Monitor"
+      breadcrumbs={[{ label: 'Actions', href: '#' }, { label: 'Summary' }]}
+      defaultViewMode="workspace"
+      statusFilterBarProps={{
+        activeStatus: 'ALL',
+        onStatusChange: () => {},
+        counts: { ALL: 2, INITIAL: 0, ACTIVE: 1, PAUSED: 1, ARCHIVED: 0, DELETED: 0 },
+      }}
+      workspaceProps={{
+        actions: [
+          {
+            hash: 'e94c8b2a',
+            name: 'Lazada Price Poller',
+            status: 'ACTIVE',
+            numberOfJobs: 142,
+            numberOfSuccessJobs: 139,
+            numberOfFailureJobs: 3,
+            numberOfPendingJobs: 0,
+            numberOfScheduleJobs: 1,
+          },
+          {
+            hash: 'c882a10f',
+            name: 'Tiki Review Harvester',
+            status: 'PAUSED',
+            numberOfJobs: 31,
+            numberOfSuccessJobs: 31,
+            numberOfFailureJobs: 0,
+            numberOfPendingJobs: 0,
+            numberOfScheduleJobs: 0,
+          },
+        ],
+        selectedHash: 'e94c8b2a',
+        onSelectAction: () => {},
+      }}
+      gridProps={{
+        actions: [
+          {
+            hash: 'e94c8b2a',
+            name: 'Lazada Price Poller',
+            status: 'ACTIVE',
+            numberOfJobs: 142,
+            numberOfSuccessJobs: 139,
+            numberOfFailureJobs: 3,
+            numberOfPendingJobs: 0,
+            numberOfScheduleJobs: 1,
+          },
+        ],
+        totalCount: 1,
+      }}
+      tableProps={{
+        name: 'Actions',
+        columns: [
+          { id: 'id', label: 'Action ID', isSortable: true },
+          { id: 'title', label: 'Title' },
+          { id: 'status', label: 'Status' },
+        ],
+        keyColumn: 'id',
+        pagingResult: {
+          totalElements: 0,
+          content: [],
+        },
+        pagingOptions: {
+          pageIndex: 0,
+          pageSize: 10,
+          orderBy: 'id',
+          searchText: '',
+          rowsPerPageOptions: [10, 20, 50],
+          onPageChange: () => {},
+        },
+      }}
+    />
+  ),
+};
+
 export const ListMode: Story = {
   render: () => (
     <ActionSummaryTemplate
@@ -79,6 +156,83 @@ export const ListMode: Story = {
         pagingResult: {
           totalElements: 3,
           content: Object.values(sampleCards),
+        },
+        pagingOptions: {
+          pageIndex: 0,
+          pageSize: 10,
+          orderBy: 'id',
+          searchText: '',
+          rowsPerPageOptions: [10, 20, 50],
+          onPageChange: () => {},
+        },
+      }}
+    />
+  ),
+};
+
+export const WorkspaceAndGridMode: Story = {
+  render: () => (
+    <ActionSummaryTemplate
+      pageTitle="Action Status Monitor"
+      breadcrumbs={[{ label: 'Actions', href: '#' }, { label: 'Summary' }]}
+      defaultViewMode="workspace"
+      statusFilterBarProps={{
+        activeStatus: 'ALL',
+        onStatusChange: () => {},
+        counts: { ALL: 2, INITIAL: 0, ACTIVE: 1, PAUSED: 1, ARCHIVED: 0, DELETED: 0 },
+      }}
+      workspaceProps={{
+        actions: [
+          {
+            hash: 'e94c8b2a',
+            name: 'Lazada Price Poller',
+            status: 'ACTIVE',
+            numberOfJobs: 142,
+            numberOfSuccessJobs: 139,
+            numberOfFailureJobs: 3,
+            numberOfPendingJobs: 0,
+            numberOfScheduleJobs: 1,
+          },
+          {
+            hash: 'c882a10f',
+            name: 'Tiki Review Harvester',
+            status: 'PAUSED',
+            numberOfJobs: 31,
+            numberOfSuccessJobs: 31,
+            numberOfFailureJobs: 0,
+            numberOfPendingJobs: 0,
+            numberOfScheduleJobs: 0,
+          },
+        ],
+        selectedHash: 'e94c8b2a',
+        onSelectAction: () => {},
+      }}
+      gridProps={{
+        actions: [
+          {
+            hash: 'e94c8b2a',
+            name: 'Lazada Price Poller',
+            status: 'ACTIVE',
+            numberOfJobs: 142,
+            numberOfSuccessJobs: 139,
+            numberOfFailureJobs: 3,
+            numberOfPendingJobs: 0,
+            numberOfScheduleJobs: 1,
+          },
+        ],
+        totalCount: 1,
+      }}
+      tableProps={{
+        name: 'Actions',
+        columns: [
+          { id: 'id', label: 'Action ID', isSortable: true },
+          { id: 'title', label: 'Title' },
+          { id: 'status', label: 'Status' },
+        ],
+        keyColumn: 'id',
+        pagingResult: {
+          totalElements: 0,
+          content: [],
         },
         pagingOptions: {
           pageIndex: 0,
