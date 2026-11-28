@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Columns2, LayoutGrid, List } from 'lucide-react';
 import { GenericActionMetadata, SpeedDialActionMetadata } from '../../../../types/metadata';
 import { cn } from '../../../../utils/cn';
-import { BreadcrumbItem } from '../../../molecules/Breadcrumbs';
+import { Breadcrumbs, BreadcrumbItem } from '../../../molecules/Breadcrumbs';
+import { Button } from '../../../atoms/Button';
 import { ViewModeToggle, ViewModeOption } from '../../../molecules/ViewModeToggle';
 import {
   ActionManagerCardGrid,
@@ -89,24 +90,61 @@ export const ActionSummaryTemplate = <T extends Record<string, any> = any>({
       role="main"
       className={cn('w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 font-sans', className)}
     >
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
-        <PageHeader
-          title={pageTitle}
-          subtitle={pageSubtitle}
-          breadcrumbs={breadcrumbs}
-          actions={headerActions}
-          className="mb-0 pb-0 border-b-0"
-        />
-        {(boardProps || hasModernViews) && (
-          <div className="shrink-0 self-start sm:self-center">
-            <ViewModeToggle mode={viewMode} modes={availableModes} onChange={handleToggle} />
-          </div>
-        )}
-      </div>
+      {statusFilterBarProps ? (
+        <>
+          {(breadcrumbs?.length || boardProps || hasModernViews || headerActions?.length) && (
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-secondary-200 dark:border-secondary-800">
+              <div>
+                {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {(boardProps || hasModernViews) && (
+                  <ViewModeToggle mode={viewMode} modes={availableModes} onChange={handleToggle} size="sm" />
+                )}
+                {headerActions?.map((act) => (
+                  <Button
+                    key={act.actionName}
+                    variant={act.isSecondary ? 'secondary' : 'primary'}
+                    size="sm"
+                    disabled={act.disabled}
+                    onClick={act.onClick}
+                    icon={act.actionIcon}
+                  >
+                    {act.actionLabel}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
 
-      {statusFilterBarProps && (
-        <div className="mb-5">
-          <ActionManagerStatusFilterBar {...statusFilterBarProps} />
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5">
+            <div className="flex flex-col gap-0.5">
+              <h1 className="text-2xl font-bold tracking-tight text-secondary-900 dark:text-white">
+                {pageTitle}
+              </h1>
+              {pageSubtitle && (
+                <p className="text-xs text-secondary-500 dark:text-secondary-400">
+                  {pageSubtitle}
+                </p>
+              )}
+            </div>
+            <ActionManagerStatusFilterBar {...statusFilterBarProps} className="shrink-0" />
+          </div>
+        </>
+      ) : (
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+          <PageHeader
+            title={pageTitle}
+            subtitle={pageSubtitle}
+            breadcrumbs={breadcrumbs}
+            actions={headerActions}
+            className="mb-0 pb-0 border-b-0"
+          />
+          {(boardProps || hasModernViews) && (
+            <div className="shrink-0 self-start sm:self-center">
+              <ViewModeToggle mode={viewMode} modes={availableModes} onChange={handleToggle} />
+            </div>
+          )}
         </div>
       )}
 

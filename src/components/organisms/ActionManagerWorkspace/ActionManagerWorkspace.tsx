@@ -92,6 +92,7 @@ export const ActionManagerWorkspace: React.FC<ActionManagerWorkspaceProps> = ({
               value={effectiveSearch}
               onChange={handleSearchChange}
               placeholder="Search actions by name or hash..."
+              className="rounded-lg max-w-none"
             />
           </div>
         )}

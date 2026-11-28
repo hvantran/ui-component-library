@@ -67,6 +67,7 @@ export const ActionManagerCardGrid: React.FC<ActionManagerCardGridProps> = ({
                 value={effectiveSearch}
                 onChange={handleSearchChange}
                 placeholder="Filter actions..."
+                className="rounded-lg max-w-none"
               />
             </div>
           )}
