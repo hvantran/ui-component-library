@@ -1,6 +1,7 @@
 import React from 'react';
 import { Circle, PlusCircle, Radio } from 'lucide-react';
 import { cn } from '../../../utils/cn';
+import { Button } from '../../atoms/Button';
 import { Tooltip } from '../../atoms/Tooltip';
 
 export interface ActionManagerJobConsumerStatusProps {
@@ -26,18 +27,19 @@ export const ActionManagerJobConsumerStatus: React.FC<ActionManagerJobConsumerSt
     return (
       <div className={cn('inline-flex items-center gap-2 font-sans', className)}>
         <Tooltip content="Active Kafka consumer detected - Click to view configuration">
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="sm"
             aria-label={`View Kafka consumer configuration for ${jobName}`}
             onClick={(e) => {
               e.stopPropagation();
               onViewConfig?.();
             }}
-            className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 hover:opacity-80 transition-opacity cursor-pointer"
+            icon={<Radio className="w-4 h-4 shrink-0" />}
+            className="px-1.5 py-1 gap-1.5 text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors cursor-pointer"
           >
-            <Radio className="w-4 h-4 shrink-0" />
-            {showLabel && <span className="text-xs font-medium">Active</span>}
-          </button>
+            {showLabel ? <span className="text-xs font-medium">Active</span> : undefined}
+          </Button>
         </Tooltip>
       </div>
     );
@@ -47,18 +49,19 @@ export const ActionManagerJobConsumerStatus: React.FC<ActionManagerJobConsumerSt
     return (
       <div className={cn('inline-flex items-center gap-2 font-sans', className)}>
         <Tooltip content="No active Kafka consumer - Click to create notifier">
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="sm"
             aria-label={`Create Kafka notifier for ${jobName}`}
             onClick={(e) => {
               e.stopPropagation();
               onCreateConfig?.();
             }}
-            className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 hover:opacity-80 transition-opacity cursor-pointer"
+            icon={<PlusCircle className="w-4 h-4 shrink-0" />}
+            className="px-1.5 py-1 gap-1.5 text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors cursor-pointer"
           >
-            <PlusCircle className="w-4 h-4 shrink-0" />
-            {showLabel && <span className="text-xs font-medium">Configure</span>}
-          </button>
+            {showLabel ? <span className="text-xs font-medium">Configure</span> : undefined}
+          </Button>
         </Tooltip>
       </div>
     );

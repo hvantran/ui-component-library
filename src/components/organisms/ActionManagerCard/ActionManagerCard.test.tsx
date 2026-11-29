@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { ActionManagerCard, ActionManagerActionItem } from './ActionManagerCard';
+import { ActionLifecycleButtons, ActionManagerCard, ActionManagerActionItem } from './ActionManagerCard';
 
 const baseAction: ActionManagerActionItem = {
   hash: 'act-1',
@@ -51,5 +51,28 @@ describe('ActionManagerCard', () => {
       <ActionManagerCard action={{ ...baseAction, status: 'PAUSED' }} callbacks={{ onRestore: vi.fn() }} />
     );
     expect(pausedHtml).toContain('aria-label="Restore action"');
+  });
+
+  it('renders non-compact ActionLifecycleButtons with semantic color classes for text and icons', () => {
+    const html = renderToString(
+      <ActionLifecycleButtons
+        action={{ ...baseAction, status: 'PAUSED' }}
+        compact={false}
+        callbacks={{
+          onRestore: vi.fn(),
+          onArchive: vi.fn(),
+          onExport: vi.fn(),
+          onDelete: vi.fn(),
+        }}
+      />
+    );
+    expect(html).toContain('text-emerald-600');
+    expect(html).toContain('text-indigo-600');
+    expect(html).toContain('text-blue-600');
+    expect(html).toContain('text-rose-600');
+    expect(html).toContain('Restore');
+    expect(html).toContain('Archive');
+    expect(html).toContain('Export');
+    expect(html).toContain('Delete');
   });
 });
