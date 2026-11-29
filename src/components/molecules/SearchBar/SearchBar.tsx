@@ -1,5 +1,5 @@
 import { Search, X } from 'lucide-react';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { cn } from '../../../utils/cn';
 
 export interface SearchBarProps {
@@ -22,32 +22,42 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   disabled = false,
 }) => {
   const [internalValue, setInternalValue] = useState(controlledValue || '');
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  const shouldEmitRef = useRef(false);
 
   useEffect(() => {
     if (controlledValue !== undefined) {
+      shouldEmitRef.current = false;
       setInternalValue(controlledValue);
     }
   }, [controlledValue]);
 
   useEffect(() => {
-    if (debounceMs <= 0 || !onChange) return;
+    if (debounceMs <= 0 || !shouldEmitRef.current) return;
     const timer = setTimeout(() => {
-      onChange(internalValue);
+      shouldEmitRef.current = false;
+      onChangeRef.current?.(internalValue);
     }, debounceMs);
     return () => clearTimeout(timer);
-  }, [internalValue, debounceMs, onChange]);
+  }, [internalValue, debounceMs]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
-    setInternalValue(val);
-    if (debounceMs === 0 && onChange) {
-      onChange(val);
+    if (debounceMs <= 0) {
+      shouldEmitRef.current = false;
+      setInternalValue(val);
+      onChangeRef.current?.(val);
+      return;
     }
+    shouldEmitRef.current = true;
+    setInternalValue(val);
   };
 
   const handleClear = () => {
+    shouldEmitRef.current = false;
     setInternalValue('');
-    if (onChange) onChange('');
+    onChangeRef.current?.('');
     if (onSearch) onSearch('');
   };
 
