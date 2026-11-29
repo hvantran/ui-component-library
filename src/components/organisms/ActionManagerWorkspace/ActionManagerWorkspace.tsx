@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Star } from 'lucide-react';
 import { cn } from '../../../utils/cn';
+import { Button } from '../../atoms/Button';
 import { Skeleton } from '../../atoms/Skeleton';
 import { Spinner } from '../../atoms/Spinner';
 import { EmptyState } from '../../molecules/EmptyState';
@@ -181,19 +182,21 @@ export const ActionManagerWorkspace: React.FC<ActionManagerWorkspaceProps> = ({
                       {selected.name}
                     </h2>
                     {callbacks?.onToggleFavorite && (
-                      <button
-                        type="button"
+                      <Button
+                        variant="ghost"
+                        size="sm"
                         aria-label={selected.isFavorite ? 'Remove from favorites' : 'Add to favorites'}
                         onClick={() => callbacks.onToggleFavorite?.(selected)}
-                        className="p-1 rounded-full text-secondary-400 hover:text-amber-500 hover:bg-secondary-100 dark:hover:bg-secondary-800 transition-colors"
-                      >
-                        <Star
-                          className={cn(
-                            'w-4 h-4',
-                            selected.isFavorite ? 'text-amber-400 fill-amber-400' : ''
-                          )}
-                        />
-                      </button>
+                        icon={
+                          <Star
+                            className={cn(
+                              'w-4 h-4',
+                              selected.isFavorite ? 'text-amber-400 fill-amber-400' : ''
+                            )}
+                          />
+                        }
+                        className="p-1 gap-0 rounded-full text-secondary-400 hover:text-amber-500 hover:bg-secondary-100 dark:hover:bg-secondary-800 transition-colors"
+                      />
                     )}
                   </div>
                   {selected.description && (
@@ -311,14 +314,16 @@ export const ActionManagerWorkspace: React.FC<ActionManagerWorkspaceProps> = ({
 
             <div className="pt-4 mt-4 border-t border-secondary-100 dark:border-secondary-800 flex items-center justify-between text-xs">
               {onOpenDetail ? (
-                <button
-                  type="button"
+                <Button
+                  variant="ghost"
+                  size="sm"
                   onClick={() => onOpenDetail(selected)}
-                  className="text-primary-600 dark:text-primary-400 font-semibold hover:underline inline-flex items-center gap-1"
+                  icon={<ArrowRight className="w-3.5 h-3.5" />}
+                  iconPlacement="right"
+                  className="px-0 py-0 gap-1 text-xs text-primary-600 dark:text-primary-400 font-semibold hover:bg-transparent hover:text-primary-700 dark:hover:text-primary-300 hover:underline"
                 >
-                  <span>Open Full Action Details</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                  Open Full Action Details
+                </Button>
               ) : (
                 <span />
               )}

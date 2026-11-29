@@ -10,6 +10,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
+import { Button } from '../../atoms/Button';
 import { ProgressBar } from '../../atoms/ProgressBar';
 
 export type ActionManagerStatus = 'INITIAL' | 'ACTIVE' | 'PAUSED' | 'ARCHIVED' | 'DELETED';
@@ -113,100 +114,118 @@ export interface ActionLifecycleButtonsProps {
   compact?: boolean;
 }
 
+interface LifecycleButtonConfig {
+  key: string;
+  label: string;
+  ariaLabel: string;
+  icon: React.ReactNode;
+  colorClass: string;
+  onClick: () => void;
+}
+
 export const ActionLifecycleButtons: React.FC<ActionLifecycleButtonsProps> = ({
   action,
   callbacks,
   compact = true,
 }) => {
   if (!callbacks) return null;
-  const btnClass = compact
-    ? 'p-1.5 rounded-lg text-secondary-500 dark:text-secondary-400 hover:bg-secondary-100 dark:hover:bg-secondary-800 transition-colors'
-    : 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-secondary-200 dark:border-secondary-700 hover:bg-secondary-50 dark:hover:bg-secondary-800 text-xs font-medium text-secondary-700 dark:text-secondary-200 transition-colors';
 
   const status = action.status as ActionManagerStatus;
+  const items: LifecycleButtonConfig[] = [];
+
+  if (status === 'ACTIVE' && callbacks.onPause) {
+    items.push({
+      key: 'pause',
+      label: 'Pause',
+      ariaLabel: 'Pause action',
+      icon: <PauseCircle className="w-4 h-4" />,
+      colorClass:
+        'text-amber-600 hover:text-amber-700 hover:bg-amber-50 dark:text-amber-400 dark:hover:text-amber-300 dark:hover:bg-amber-950/40' +
+        (compact ? '' : ' border-amber-200 hover:border-amber-300 dark:border-amber-800/60'),
+      onClick: () => callbacks.onPause?.(action),
+    });
+  }
+
+  if (
+    (status === 'INITIAL' || status === 'PAUSED' || status === 'ARCHIVED' || status === 'DELETED') &&
+    callbacks.onRestore
+  ) {
+    const restoreLabel = status === 'INITIAL' ? 'Activate' : 'Restore';
+    const restoreAriaLabel = status === 'INITIAL' ? 'Activate action' : 'Restore action';
+    items.push({
+      key: 'restore',
+      label: restoreLabel,
+      ariaLabel: restoreAriaLabel,
+      icon: <RotateCcw className="w-4 h-4" />,
+      colorClass:
+        'text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:text-emerald-300 dark:hover:bg-emerald-950/40' +
+        (compact ? '' : ' border-emerald-200 hover:border-emerald-300 dark:border-emerald-800/60'),
+      onClick: () => callbacks.onRestore?.(action),
+    });
+  }
+
+  if (status !== 'ARCHIVED' && status !== 'DELETED' && callbacks.onArchive) {
+    items.push({
+      key: 'archive',
+      label: 'Archive',
+      ariaLabel: 'Archive action',
+      icon: <Archive className="w-4 h-4" />,
+      colorClass:
+        'text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 dark:text-indigo-400 dark:hover:text-indigo-300 dark:hover:bg-indigo-950/40' +
+        (compact ? '' : ' border-indigo-200 hover:border-indigo-300 dark:border-indigo-800/60'),
+      onClick: () => callbacks.onArchive?.(action),
+    });
+  }
+
+  if (callbacks.onExport) {
+    items.push({
+      key: 'export',
+      label: 'Export',
+      ariaLabel: 'Export action',
+      icon: <Download className="w-4 h-4" />,
+      colorClass:
+        'text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:text-blue-400 dark:hover:text-blue-300 dark:hover:bg-blue-950/40' +
+        (compact ? '' : ' border-blue-200 hover:border-blue-300 dark:border-blue-800/60'),
+      onClick: () => callbacks.onExport?.(action),
+    });
+  }
+
+  if (callbacks.onDelete) {
+    items.push({
+      key: 'delete',
+      label: 'Delete',
+      ariaLabel: status === 'DELETED' ? 'Permanently delete action' : 'Delete action',
+      icon: <Trash2 className="w-4 h-4" />,
+      colorClass:
+        'text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:text-rose-400 dark:hover:text-rose-300 dark:hover:bg-rose-950/40' +
+        (compact ? '' : ' border-rose-200 hover:border-rose-300 dark:border-rose-800/60'),
+      onClick: () => callbacks.onDelete?.(action),
+    });
+  }
 
   return (
-    <div className="inline-flex items-center gap-1 flex-wrap">
-      {status === 'ACTIVE' && callbacks.onPause && (
-        <button
-          type="button"
-          aria-label="Pause action"
-          title="Pause action"
+    <div className="inline-flex items-center gap-1.5 flex-wrap">
+      {items.map((item) => (
+        <Button
+          key={item.key}
+          variant={compact ? 'ghost' : 'outlined'}
+          size="sm"
+          icon={item.icon}
+          aria-label={item.ariaLabel}
+          title={item.ariaLabel}
           onClick={(e) => {
             e.stopPropagation();
-            callbacks.onPause?.(action);
+            item.onClick();
           }}
-          className={cn(btnClass, 'hover:text-amber-600 dark:hover:text-amber-400')}
+          className={cn(
+            'rounded-lg transition-colors',
+            compact ? 'p-1.5 gap-0' : 'px-2.5 py-1.5 gap-1.5 text-xs',
+            item.colorClass,
+          )}
         >
-          <PauseCircle className="w-4 h-4" />
-          {!compact && <span>Pause</span>}
-        </button>
-      )}
-
-      {(status === 'INITIAL' || status === 'PAUSED' || status === 'ARCHIVED' || status === 'DELETED') &&
-        callbacks.onRestore && (
-          <button
-            type="button"
-            aria-label={status === 'INITIAL' ? 'Activate action' : 'Restore action'}
-            title={status === 'INITIAL' ? 'Activate action' : 'Restore action'}
-            onClick={(e) => {
-              e.stopPropagation();
-              callbacks.onRestore?.(action);
-            }}
-            className={cn(btnClass, 'hover:text-emerald-600 dark:hover:text-emerald-400')}
-          >
-            <RotateCcw className="w-4 h-4" />
-            {!compact && <span>{status === 'INITIAL' ? 'Activate' : 'Restore'}</span>}
-          </button>
-        )}
-
-      {status !== 'ARCHIVED' && status !== 'DELETED' && callbacks.onArchive && (
-        <button
-          type="button"
-          aria-label="Archive action"
-          title="Archive action"
-          onClick={(e) => {
-            e.stopPropagation();
-            callbacks.onArchive?.(action);
-          }}
-          className={cn(btnClass, 'hover:text-secondary-900 dark:hover:text-white')}
-        >
-          <Archive className="w-4 h-4" />
-          {!compact && <span>Archive</span>}
-        </button>
-      )}
-
-      {callbacks.onExport && (
-        <button
-          type="button"
-          aria-label="Export action"
-          title="Export action"
-          onClick={(e) => {
-            e.stopPropagation();
-            callbacks.onExport?.(action);
-          }}
-          className={cn(btnClass, 'hover:text-primary-600 dark:hover:text-primary-400')}
-        >
-          <Download className="w-4 h-4" />
-          {!compact && <span>Export</span>}
-        </button>
-      )}
-
-      {callbacks.onDelete && (
-        <button
-          type="button"
-          aria-label={status === 'DELETED' ? 'Permanently delete action' : 'Delete action'}
-          title={status === 'DELETED' ? 'Permanently delete action' : 'Delete action'}
-          onClick={(e) => {
-            e.stopPropagation();
-            callbacks.onDelete?.(action);
-          }}
-          className={cn(btnClass, 'hover:text-rose-600 dark:hover:text-rose-400')}
-        >
-          <Trash2 className="w-4 h-4" />
-          {!compact && <span>Delete</span>}
-        </button>
-      )}
+          {!compact ? item.label : undefined}
+        </Button>
+      ))}
     </div>
   );
 };
@@ -281,22 +300,24 @@ export const ActionManagerCard: React.FC<ActionManagerCardProps> = ({
           </div>
 
           {callbacks?.onToggleFavorite && (
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
               aria-label={action.isFavorite ? 'Remove from favorites' : 'Add to favorites'}
               onClick={(e) => {
                 e.stopPropagation();
                 callbacks.onToggleFavorite?.(action);
               }}
-              className="p-1 rounded-full text-secondary-400 hover:text-amber-500 hover:bg-secondary-100 dark:hover:bg-secondary-800 transition-colors"
-            >
-              <Star
-                className={cn(
-                  'w-4 h-4',
-                  action.isFavorite ? 'text-amber-400 fill-amber-400' : ''
-                )}
-              />
-            </button>
+              icon={
+                <Star
+                  className={cn(
+                    'w-4 h-4',
+                    action.isFavorite ? 'text-amber-400 fill-amber-400' : ''
+                  )}
+                />
+              }
+              className="p-1 gap-0 rounded-full text-secondary-400 hover:text-amber-500 hover:bg-secondary-100 dark:hover:bg-secondary-800 transition-colors"
+            />
           )}
         </div>
 
