@@ -46,7 +46,6 @@ export const Pagination: React.FC<PaginationProps> = ({
               value={pageSize}
               onChange={(e) => {
                 onPageSizeChange(Number(e.target.value));
-                onPageChange(0);
               }}
               className="py-1 px-2 border border-secondary-300 dark:border-secondary-700 rounded-btn bg-surface-card-light dark:bg-surface-card-dark text-secondary-900 dark:text-white outline-none focus:border-primary-500 cursor-pointer"
             >
