@@ -17,3 +17,4 @@ export * from './ScrollArea';
 export * from './TimerDisplay';
 export * from './ThreeEggViewer';
 export * from './MathInput';
+export * from './Chart';
