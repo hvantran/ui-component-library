@@ -12,6 +12,7 @@ import {
 import { cn } from '../../../utils/cn';
 import { Button } from '../../atoms/Button';
 import { ProgressBar } from '../../atoms/ProgressBar';
+import { Chart } from '../../molecules/Chart';
 
 export type ActionManagerStatus = 'INITIAL' | 'ACTIVE' | 'PAUSED' | 'ARCHIVED' | 'DELETED';
 
@@ -377,6 +378,20 @@ export const ActionManagerCard: React.FC<ActionManagerCardProps> = ({
             </span>
           </div>
         </div>
+
+        <Chart
+          type="donut"
+          height={150}
+          centerValue={action.numberOfJobs}
+          centerLabel="Jobs"
+          emptyMessage="No jobs yet"
+          className="mt-3 p-3 border-0 shadow-none bg-secondary-50 dark:bg-secondary-900/60"
+          data={[
+            { label: 'Success', value: action.numberOfSuccessJobs, color: '#10b981' },
+            { label: 'Failed', value: action.numberOfFailureJobs, color: '#f43f5e' },
+            { label: 'Pending', value: action.numberOfPendingJobs, color: '#a855f7' },
+          ]}
+        />
       </div>
 
       <div className="mt-4 pt-3 border-t border-secondary-100 dark:border-secondary-800 flex items-center justify-between gap-2 text-xs">

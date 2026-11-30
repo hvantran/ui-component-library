@@ -39,6 +39,22 @@ describe('ActionManagerCard', () => {
     expect(html).toContain('aria-label="Export action"');
     expect(html).toContain('aria-label="Delete action"');
     expect(html).toContain('aria-label="Add to favorites"');
+    expect(html).not.toContain('No jobs yet');
+  });
+
+  it('renders empty chart state when action has zero jobs', () => {
+    const html = renderToString(
+      <ActionManagerCard
+        action={{
+          ...baseAction,
+          numberOfJobs: 0,
+          numberOfSuccessJobs: 0,
+          numberOfFailureJobs: 0,
+          numberOfPendingJobs: 0,
+        }}
+      />
+    );
+    expect(html).toContain('No jobs yet');
   });
 
   it('renders Activate for INITIAL and Restore for PAUSED/ARCHIVED/DELETED', () => {
