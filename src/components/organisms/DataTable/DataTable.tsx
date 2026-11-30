@@ -74,29 +74,35 @@ export function DataTable<T extends Record<string, any> = any>({
   return (
     <div
       role="region"
-      aria-label={name}
+      aria-label={name || 'Data table'}
       className={cn(
         'w-full overflow-hidden rounded-card border border-secondary-200 dark:border-secondary-800 bg-surface-card-light dark:bg-surface-card-dark shadow-card',
         className
       )}
     >
       {/* Header Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 border-b border-secondary-200 dark:border-secondary-800 bg-secondary-50/50 dark:bg-secondary-900/40">
-        <h2 className="text-base font-semibold text-secondary-900 dark:text-white">
-          {name}
-        </h2>
-        <div className="flex items-center gap-3">
-          {visibleSearchbar && (
-            <SearchBar
-              value={internalSearch}
-              onChange={handleSearchChange}
-              placeholder={searchPlaceholder}
-              className="w-64"
-            />
+      {(name || visibleSearchbar || headerActions) && (
+        <div className="flex flex-wrap items-center justify-between gap-4 p-4 border-b border-secondary-200 dark:border-secondary-800 bg-secondary-50/50 dark:bg-secondary-900/40">
+          {name && (
+            <h2 className="text-base font-semibold text-secondary-900 dark:text-white">
+              {name}
+            </h2>
           )}
-          {headerActions && <div>{headerActions}</div>}
+          {(visibleSearchbar || headerActions) && (
+            <div className="flex items-center gap-3">
+              {visibleSearchbar && (
+                <SearchBar
+                  value={internalSearch}
+                  onChange={handleSearchChange}
+                  placeholder={searchPlaceholder}
+                  className="w-64"
+                />
+              )}
+              {headerActions && <div>{headerActions}</div>}
+            </div>
+          )}
         </div>
-      </div>
+      )}
 
       {/* Table Container */}
       <div className="w-full overflow-x-auto">
