@@ -52,6 +52,8 @@ describe('ActionManagerStatisticsDashboard', () => {
     expect(html).toContain('HTTP 503 Service Unavailable');
     expect(html).toContain('View Job');
     expect(html).toContain('Inspect failed jobs');
+    expect(html).not.toContain('recent-failing-jobs');
+    expect(html).not.toContain('top-failing-actions');
   });
 
   it('renders empty states when no failing jobs or actions exist', () => {

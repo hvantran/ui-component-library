@@ -45,8 +45,8 @@ export const StatCard: React.FC<StatCardProps> = ({
           )}
         </div>
 
-        <div className="mt-3 flex items-baseline gap-3">
-          <span className="text-2xl sm:text-3xl font-bold tracking-tight text-secondary-900 dark:text-white">
+        <div className="mt-3 flex flex-wrap items-baseline gap-3 min-w-0">
+          <span className="text-2xl sm:text-3xl font-bold tracking-tight text-secondary-900 dark:text-white break-words min-w-0">
             {value}
           </span>
 

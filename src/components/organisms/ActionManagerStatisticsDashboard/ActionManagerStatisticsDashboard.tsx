@@ -252,7 +252,7 @@ export const ActionManagerStatisticsDashboard: React.FC<
         </div>
       ) : summary ? (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <StatCard
               title="Total Jobs"
               value={summary.totalJobs}
@@ -342,7 +342,7 @@ export const ActionManagerStatisticsDashboard: React.FC<
               </div>
               {summary.recentFailingJobs.length > 0 ? (
                 <DataTable
-                  name="recent-failing-jobs"
+                  name=""
                   keyColumn="jobId"
                   columns={failingJobColumns}
                   pagingOptions={{
@@ -377,7 +377,7 @@ export const ActionManagerStatisticsDashboard: React.FC<
               </div>
               {summary.topFailingActions.length > 0 ? (
                 <DataTable
-                  name="top-failing-actions"
+                  name=""
                   keyColumn="actionId"
                   columns={failingActionColumns}
                   pagingOptions={{
