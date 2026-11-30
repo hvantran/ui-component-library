@@ -1,0 +1,22 @@
+import{j as a}from"./jsx-runtime-DFAAy_2V.js";import{c as i}from"./cn-DOIGBiOF.js";import{T as y}from"./Tooltip-DRcnShFR.js";import{c as l}from"./createLucideIcon-B_AfoRjS.js";import{C as N}from"./clock-CNNG55KQ.js";import{C as f}from"./circle-alert-26rSYgxk.js";import{C as E}from"./circle-check-C1tGLS6g.js";/**
+ * @license lucide-react v0.454.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const I=l("Ban",[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"m4.9 4.9 14.2 14.2",key:"1m5liu"}]]);/**
+ * @license lucide-react v0.454.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const S=l("CircleX",[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"m15 9-6 6",key:"1uzhvr"}],["path",{d:"m9 9 6 6",key:"z0biqf"}]]);/**
+ * @license lucide-react v0.454.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const c=l("LoaderCircle",[["path",{d:"M21 12a9 9 0 1 1-6.219-8.56",key:"13zald"}]]),b={SUCCESS:{label:"Success",icon:E,iconClass:"text-green-600 dark:text-green-400",badgeClass:"bg-green-50 text-green-700 border-green-200 dark:bg-green-950/40 dark:text-green-300 dark:border-green-800"},FAILURE:{label:"Failed",icon:S,iconClass:"text-red-600 dark:text-red-400",badgeClass:"bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800"},FAILED:{label:"Failed",icon:f,iconClass:"text-red-600 dark:text-red-400",badgeClass:"bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800"},RUNNING:{label:"Running",icon:c,iconClass:"text-blue-600 dark:text-blue-400 animate-spin",badgeClass:"bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800",spin:!0},PROCESSING:{label:"Processing",icon:c,iconClass:"text-blue-600 dark:text-blue-400 animate-spin",badgeClass:"bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800",spin:!0},PENDING:{label:"Pending",icon:N,iconClass:"text-amber-600 dark:text-amber-400",badgeClass:"bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800"},CANCELLED:{label:"Cancelled",icon:I,iconClass:"text-secondary-500 dark:text-secondary-400",badgeClass:"bg-secondary-50 text-secondary-700 border-secondary-200 dark:bg-secondary-900/40 dark:text-secondary-300 dark:border-secondary-800"}},m={sm:{badge:"px-2 py-0.5 text-xs gap-1",icon:"w-3.5 h-3.5"},md:{badge:"px-2.5 py-1 text-xs gap-1.5",icon:"w-4 h-4"},lg:{badge:"px-3 py-1.5 text-sm gap-2",icon:"w-4.5 h-4.5"}},u=({status:r,size:n="md",showLabel:g=!0,label:p,tooltip:t=!0,className:x})=>{const s=(r==null?void 0:r.toUpperCase())||"PENDING",e=b[s]||b.PENDING,C=e.icon,d=p||e.label,k=typeof t=="string"?t:d,o=a.jsxs("span",{"data-testid":"job-status-badge","data-status":s,className:i("inline-flex items-center font-medium rounded-full border whitespace-nowrap transition-colors shrink-0",m[n].badge,e.badgeClass,x),children:[a.jsx(C,{"aria-hidden":"true",className:i(m[n].icon,e.iconClass)}),g&&a.jsx("span",{children:d})]});return t?a.jsx(y,{content:k,children:o}):o};u.displayName="JobStatusBadge";u.__docgenInfo={description:"",methods:[],displayName:"JobStatusBadge",props:{status:{required:!0,tsType:{name:"union",raw:`| 'SUCCESS'
+| 'FAILURE'
+| 'FAILED'
+| 'RUNNING'
+| 'PROCESSING'
+| 'PENDING'
+| 'CANCELLED'`,elements:[{name:"literal",value:"'SUCCESS'"},{name:"literal",value:"'FAILURE'"},{name:"literal",value:"'FAILED'"},{name:"literal",value:"'RUNNING'"},{name:"literal",value:"'PROCESSING'"},{name:"literal",value:"'PENDING'"},{name:"literal",value:"'CANCELLED'"}]},description:""},size:{required:!1,tsType:{name:"union",raw:"'sm' | 'md' | 'lg'",elements:[{name:"literal",value:"'sm'"},{name:"literal",value:"'md'"},{name:"literal",value:"'lg'"}]},description:"",defaultValue:{value:"'md'",computed:!1}},showLabel:{required:!1,tsType:{name:"boolean"},description:"",defaultValue:{value:"true",computed:!1}},label:{required:!1,tsType:{name:"string"},description:""},tooltip:{required:!1,tsType:{name:"union",raw:"boolean | string",elements:[{name:"boolean"},{name:"string"}]},description:"",defaultValue:{value:"true",computed:!1}},className:{required:!1,tsType:{name:"string"},description:""}}};export{u as J,c as L};
