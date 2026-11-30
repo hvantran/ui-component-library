@@ -17,6 +17,7 @@ import { Button } from '../../atoms/Button';
 import { Card } from '../../atoms/Card';
 import { Spinner } from '../../atoms/Spinner';
 import { EmptyState } from '../../molecules/EmptyState';
+import { Chart } from '../../molecules/Chart';
 import { StatCard } from '../../molecules/StatCard';
 import { TextTruncate } from '../../molecules/TextTruncate';
 import { DataTable } from '../DataTable';
@@ -296,6 +297,35 @@ export const ActionManagerStatisticsDashboard: React.FC<
               value={summary.averageElapsedTime}
               description={`${Math.round(summary.averageElapsedTimeMs)} ms`}
               icon={<Timer className="w-4 h-4" />}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <Chart
+              type="donut"
+              title="Job Status Distribution"
+              subtitle="Breakdown across all tracked jobs"
+              centerValue={summary.totalJobs}
+              centerLabel="Total Jobs"
+              emptyMessage="No jobs recorded yet"
+              data={[
+                { label: 'Success', value: summary.successJobs, color: '#22c55e' },
+                { label: 'Failed', value: summary.failedJobs, color: '#ef4444' },
+                { label: 'Pending', value: summary.pendingJobs, color: '#f59e0b' },
+                { label: 'Processing', value: summary.processingJobs, color: '#3b82f6' },
+              ]}
+            />
+            <Chart
+              type="bar"
+              title="Failures by Action"
+              subtitle="Top failing actions by failed job count"
+              emptyMessage="No failing actions"
+              data={summary.topFailingActions.map((action) => ({
+                label: action.actionName || action.actionId,
+                value: action.failedJobsCount,
+                color: '#ef4444',
+                hint: `${action.failedJobsCount} / ${action.totalJobsCount} failed`,
+              }))}
             />
           </div>
 
