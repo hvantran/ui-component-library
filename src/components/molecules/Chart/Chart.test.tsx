@@ -4,11 +4,12 @@ import { describe, expect, it } from 'vitest';
 import { Chart } from './Chart';
 
 describe('Chart', () => {
-  it('renders donut chart with legend, percentages, and center value', () => {
+  it('renders Highcharts container for donut chart with title and subtitle', () => {
     const html = renderToString(
       <Chart
         type="donut"
         title="Job Status"
+        subtitle="Distribution across jobs"
         centerValue={10}
         centerLabel="Jobs"
         data={[
@@ -19,28 +20,26 @@ describe('Chart', () => {
     );
 
     expect(html).toContain('Job Status');
-    expect(html).toContain('10');
-    expect(html).toContain('Jobs');
-    expect(html).toContain('Success');
-    expect(html).toContain('(70.0%)');
-    expect(html).toContain('Failure');
-    expect(html).toContain('(30.0%)');
+    expect(html).toContain('Distribution across jobs');
+    expect(html).toContain('<div></div>');
+    expect(html).not.toContain('No data available');
   });
 
-  it('renders bar chart with hints', () => {
+  it('renders Highcharts container for multi-series column chart', () => {
     const html = renderToString(
       <Chart
-        type="bar"
-        title="Top Failing Actions"
-        data={[
-          { label: 'Lazada Poller', value: 4, hint: '4 / 8 failed' },
+        type="column"
+        title="Action Breakdown"
+        categories={['A1', 'A2']}
+        series={[
+          { name: 'Success', data: [5, 8] },
+          { name: 'Failure', data: [1, 2] },
         ]}
       />
     );
 
-    expect(html).toContain('Top Failing Actions');
-    expect(html).toContain('Lazada Poller');
-    expect(html).toContain('4 / 8 failed');
+    expect(html).toContain('Action Breakdown');
+    expect(html).toContain('<div></div>');
   });
 
   it('renders empty message when data is empty', () => {
@@ -48,6 +47,8 @@ describe('Chart', () => {
       <Chart type="bar" title="Empty Chart" data={[]} emptyMessage="Nothing here" />
     );
 
+    expect(html).toContain('Empty Chart');
     expect(html).toContain('Nothing here');
+    expect(html).not.toContain('<div></div>');
   });
 });

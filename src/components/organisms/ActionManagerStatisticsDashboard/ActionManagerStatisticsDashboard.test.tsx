@@ -46,7 +46,6 @@ describe('ActionManagerStatisticsDashboard', () => {
     expect(html).toContain('Statistics &amp; Metrics');
     expect(html).toContain('Job Status Distribution');
     expect(html).toContain('Failures by Action');
-    expect(html).toContain('2 / 5 failed');
     expect(html).toContain('00:00:01.450');
     expect(html).toContain('66.7% success rate');
     expect(html).toContain('Fetch Lazada Price');

@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import Highcharts from 'highcharts';
+import HighchartsReact from 'highcharts-react-official';
 import { cn } from '../../../utils/cn';
 import { Card } from '../../atoms/Card';
+
+export type ChartType = 'bar' | 'column' | 'line' | 'area' | 'pie' | 'donut';
 
 export interface ChartDataPoint {
   label: string;
@@ -9,16 +13,26 @@ export interface ChartDataPoint {
   hint?: string;
 }
 
+export interface ChartSeries {
+  name: string;
+  data: number[];
+  color?: string;
+}
+
 export interface ChartProps {
-  type?: 'bar' | 'donut';
+  type?: ChartType;
   title?: string;
   subtitle?: string;
-  data: ChartDataPoint[];
+  data?: ChartDataPoint[];
+  series?: ChartSeries[];
+  categories?: string[];
   emptyMessage?: string;
   showLegend?: boolean;
   centerLabel?: string;
   centerValue?: string | number;
-  maxValue?: number;
+  height?: number;
+  yAxisTitle?: string;
+  options?: Highcharts.Options;
   className?: string;
 }
 
@@ -35,152 +49,205 @@ export const Chart: React.FC<ChartProps> = ({
   type = 'bar',
   title,
   subtitle,
-  data,
+  data = [],
+  series,
+  categories,
   emptyMessage = 'No data available',
   showLegend = true,
   centerLabel,
   centerValue,
-  maxValue,
+  height = 260,
+  yAxisTitle,
+  options: customOptions,
   className,
 }) => {
+  const isPieOrDonut = type === 'pie' || type === 'donut';
   const total = data.reduce((sum, item) => sum + Math.max(0, item.value), 0);
-  const effectiveMax =
-    maxValue ?? Math.max(...data.map((d) => Math.max(0, d.value)), 0);
 
-  const renderDonut = () => {
-    const size = 160;
-    const strokeWidth = 22;
-    const radius = (size - strokeWidth) / 2;
-    const circumference = 2 * Math.PI * radius;
-    let cumulativeOffset = 0;
+  const hasMultiSeries = Boolean(series && series.length > 0);
+  const isEmpty = hasMultiSeries
+    ? series!.every((s) => s.data.length === 0)
+    : data.length === 0 || (isPieOrDonut && total === 0 && !centerValue);
 
-    return (
-      <div className="flex flex-col sm:flex-row items-center gap-6">
-        <div className="relative flex-shrink-0" style={{ width: size, height: size }}>
-          <svg
-            width={size}
-            height={size}
-            viewBox={`0 0 ${size} ${size}`}
-            role="img"
-            aria-label={title || 'Donut chart'}
-            className="-rotate-90"
-          >
-            <circle
-              cx={size / 2}
-              cy={size / 2}
-              r={radius}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={strokeWidth}
-              className="text-secondary-200 dark:text-secondary-800"
-            />
-            {total > 0 &&
-              data.map((item, idx) => {
-                const value = Math.max(0, item.value);
-                if (value === 0) return null;
-                const segmentLength = (value / total) * circumference;
-                const dashArray = `${segmentLength} ${circumference - segmentLength}`;
-                const dashOffset = -cumulativeOffset;
-                cumulativeOffset += segmentLength;
-                const color = item.color || DEFAULT_COLORS[idx % DEFAULT_COLORS.length];
+  const chartOptions: Highcharts.Options = useMemo(() => {
+    const highchartsType: Highcharts.SeriesOptionsType['type'] =
+      type === 'donut' ? 'pie' : type;
 
-                return (
-                  <circle
-                    key={item.label}
-                    cx={size / 2}
-                    cy={size / 2}
-                    r={radius}
-                    fill="none"
-                    stroke={color}
-                    strokeWidth={strokeWidth}
-                    strokeDasharray={dashArray}
-                    strokeDashoffset={dashOffset}
-                  />
-                );
-              })}
-          </svg>
-          {(centerValue !== undefined || centerLabel) && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-              {centerValue !== undefined && (
-                <span className="text-xl font-bold text-secondary-900 dark:text-white">
-                  {centerValue}
-                </span>
-              )}
-              {centerLabel && (
-                <span className="text-xs text-secondary-500 dark:text-secondary-400">
-                  {centerLabel}
-                </span>
-              )}
-            </div>
-          )}
-        </div>
+    const baseOptions: Highcharts.Options = {
+      chart: {
+        type: highchartsType,
+        height,
+        backgroundColor: 'transparent',
+        style: {
+          fontFamily: 'inherit',
+        },
+      },
+      title: {
+        text: undefined,
+      },
+      credits: {
+        enabled: false,
+      },
+      legend: {
+        enabled: isPieOrDonut ? showLegend : hasMultiSeries && showLegend,
+        itemStyle: {
+          color: '#64748b',
+          fontWeight: '500',
+          fontSize: '12px',
+        },
+        itemHoverStyle: {
+          color: '#0f172a',
+        },
+      },
+      tooltip: isPieOrDonut
+        ? {
+            pointFormat: '<b>{point.y}</b> ({point.percentage:.1f}%)',
+          }
+        : {
+            shared: hasMultiSeries,
+          },
+      plotOptions: {
+        pie: {
+          innerSize: type === 'donut' ? '62%' : '0%',
+          borderWidth: 0,
+          dataLabels: {
+            enabled: false,
+          },
+          showInLegend: showLegend,
+        },
+        bar: {
+          borderRadius: 4,
+          borderWidth: 0,
+        },
+        column: {
+          borderRadius: 4,
+          borderWidth: 0,
+        },
+        line: {
+          marker: {
+            radius: 4,
+          },
+        },
+        area: {
+          fillOpacity: 0.18,
+          marker: {
+            radius: 3,
+          },
+        },
+      },
+    };
 
-        {showLegend && (
-          <div className="flex-1 w-full space-y-2">
-            {data.map((item, idx) => {
-              const color = item.color || DEFAULT_COLORS[idx % DEFAULT_COLORS.length];
-              const pct = total > 0 ? ((Math.max(0, item.value) / total) * 100).toFixed(1) : '0.0';
-              return (
-                <div
-                  key={item.label}
-                  className="flex items-center justify-between text-sm gap-3"
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span
-                      className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-                      style={{ backgroundColor: color }}
-                    />
-                    <span className="truncate text-secondary-700 dark:text-secondary-300">
-                      {item.label}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 flex-shrink-0 font-medium text-secondary-900 dark:text-white">
-                    <span>{item.value}</span>
-                    <span className="text-xs text-secondary-500 dark:text-secondary-400">
-                      {`(${pct}%)`}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-    );
-  };
+    if (isPieOrDonut) {
+      baseOptions.series = [
+        {
+          type: 'pie',
+          name: title || 'Value',
+          data: data.map((item, idx) => ({
+            name: item.label,
+            y: Math.max(0, item.value),
+            color: item.color || DEFAULT_COLORS[idx % DEFAULT_COLORS.length],
+          })),
+        },
+      ];
 
-  const renderBars = () => {
-    return (
-      <div className="space-y-3" role="img" aria-label={title || 'Bar chart'}>
-        {data.map((item, idx) => {
-          const value = Math.max(0, item.value);
-          const pct = effectiveMax > 0 ? Math.min(100, (value / effectiveMax) * 100) : 0;
-          const color = item.color || DEFAULT_COLORS[idx % DEFAULT_COLORS.length];
+      if (type === 'donut' && (centerValue !== undefined || centerLabel)) {
+        const valueHtml =
+          centerValue !== undefined
+            ? `<div style="font-size:20px;font-weight:700;line-height:1.1">${centerValue}</div>`
+            : '';
+        const labelHtml = centerLabel
+          ? `<div style="font-size:11px;color:#64748b;margin-top:2px">${centerLabel}</div>`
+          : '';
+        baseOptions.subtitle = {
+          text: `${valueHtml}${labelHtml}`,
+          align: 'center',
+          verticalAlign: 'middle',
+          useHTML: true,
+          y: showLegend ? -12 : 4,
+        };
+      }
+    } else {
+      const resolvedCategories =
+        categories ?? data.map((item) => item.label);
 
-          return (
-            <div key={item.label} className="space-y-1">
-              <div className="flex items-center justify-between text-sm gap-2">
-                <span className="truncate font-medium text-secondary-700 dark:text-secondary-300">
-                  {item.label}
-                </span>
-                <span className="text-xs font-medium text-secondary-600 dark:text-secondary-400 flex-shrink-0">
-                  {item.hint ?? value}
-                </span>
-              </div>
-              <div className="w-full h-2.5 rounded-full bg-secondary-100 dark:bg-secondary-800 overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-all duration-300"
-                  style={{ width: `${pct}%`, backgroundColor: color }}
-                />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    );
-  };
+      baseOptions.xAxis = {
+        categories: resolvedCategories,
+        lineColor: '#e2e8f0',
+        tickColor: '#e2e8f0',
+        labels: {
+          style: {
+            color: '#64748b',
+            fontSize: '12px',
+          },
+        },
+      };
 
-  const isEmpty = data.length === 0 || (type === 'donut' && total === 0 && !centerValue);
+      baseOptions.yAxis = {
+        title: {
+          text: yAxisTitle ?? undefined,
+          style: {
+            color: '#64748b',
+            fontSize: '12px',
+          },
+        },
+        gridLineColor: 'rgba(148, 163, 184, 0.2)',
+        labels: {
+          style: {
+            color: '#64748b',
+            fontSize: '12px',
+          },
+        },
+      };
+
+      if (hasMultiSeries) {
+        baseOptions.series = series!.map((s, idx) => ({
+          type: highchartsType as 'bar' | 'column' | 'line' | 'area',
+          name: s.name,
+          data: s.data,
+          color: s.color || DEFAULT_COLORS[idx % DEFAULT_COLORS.length],
+        }));
+      } else {
+        baseOptions.series = [
+          {
+            type: highchartsType as 'bar' | 'column' | 'line' | 'area',
+            name: title || 'Value',
+            data: data.map((item, idx) => ({
+              name: item.label,
+              y: Math.max(0, item.value),
+              color: item.color || DEFAULT_COLORS[idx % DEFAULT_COLORS.length],
+              custom: item.hint ? { hint: item.hint } : undefined,
+            })),
+          },
+        ];
+        baseOptions.tooltip = {
+          pointFormatter: function () {
+            const custom = (this.options as { custom?: { hint?: string } }).custom;
+            return custom?.hint
+              ? `<b>${custom.hint}</b>`
+              : `<b>${this.y}</b>`;
+          },
+        };
+      }
+    }
+
+    return customOptions
+      ? Highcharts.merge(baseOptions, customOptions)
+      : baseOptions;
+  }, [
+    type,
+    height,
+    isPieOrDonut,
+    showLegend,
+    hasMultiSeries,
+    title,
+    data,
+    series,
+    categories,
+    centerValue,
+    centerLabel,
+    yAxisTitle,
+    customOptions,
+  ]);
 
   return (
     <Card className={cn('p-5 space-y-4 font-sans', className)}>
@@ -200,13 +267,11 @@ export const Chart: React.FC<ChartProps> = ({
       )}
 
       {isEmpty ? (
-        <p className="text-sm text-secondary-500 dark:text-secondary-400 py-6 text-center">
+        <p className="text-sm text-secondary-500 dark:text-secondary-400 py-8 text-center">
           {emptyMessage}
         </p>
-      ) : type === 'donut' ? (
-        renderDonut()
       ) : (
-        renderBars()
+        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       )}
     </Card>
   );
