@@ -60,6 +60,7 @@ export * from './ExamIntegrityStudentMyExamsWorkspace';
 export * from './ActionManagerCard';
 export * from './ActionManagerCardGrid';
 export * from './ActionManagerCreateNotifierModal';
+export * from './ActionManagerDryRunResultModal';
 export * from './ActionManagerJobConsumerStatus';
 export * from './ActionManagerStatisticsDashboard';
 export * from './ActionManagerStatusFilterBar';
