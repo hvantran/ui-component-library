@@ -12,6 +12,7 @@ import {
 import { cn } from '../../../utils/cn';
 import { Button } from '../../atoms/Button';
 import { ProgressBar } from '../../atoms/ProgressBar';
+import { Chart } from '../../molecules/Chart';
 
 export type ActionManagerStatus = 'INITIAL' | 'ACTIVE' | 'PAUSED' | 'ARCHIVED' | 'DELETED';
 
@@ -344,38 +345,55 @@ export const ActionManagerCard: React.FC<ActionManagerCardProps> = ({
           />
         </div>
 
-        <div className="mt-3.5 grid grid-cols-4 gap-1.5 py-2 px-2.5 bg-secondary-50 dark:bg-secondary-900/60 rounded-xl text-center">
-          <div>
-            <span className="text-[10px] text-secondary-400 uppercase font-semibold block">Jobs</span>
-            <span className="text-xs font-bold text-secondary-800 dark:text-secondary-100">
-              {action.numberOfJobs}
-            </span>
+        <div className="mt-3.5 flex items-center gap-3">
+          <div className="flex-1 grid grid-cols-2 gap-2 py-2.5 px-3 bg-secondary-50 dark:bg-secondary-900/60 rounded-xl text-center">
+            <div>
+              <span className="text-[10px] text-secondary-400 uppercase font-semibold block">Jobs</span>
+              <span className="text-xs font-bold text-secondary-800 dark:text-secondary-100">
+                {action.numberOfJobs}
+              </span>
+            </div>
+            <div>
+              <span className="text-[10px] text-secondary-400 uppercase font-semibold block">Success</span>
+              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                {action.numberOfSuccessJobs}
+              </span>
+            </div>
+            <div>
+              <span className="text-[10px] text-secondary-400 uppercase font-semibold block">Failed</span>
+              <span
+                className={cn(
+                  'text-xs font-bold',
+                  action.numberOfFailureJobs > 0
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : 'text-secondary-400'
+                )}
+              >
+                {action.numberOfFailureJobs}
+              </span>
+            </div>
+            <div>
+              <span className="text-[10px] text-secondary-400 uppercase font-semibold block">Pending</span>
+              <span className="text-xs font-bold text-purple-600 dark:text-purple-400">
+                {action.numberOfPendingJobs}
+              </span>
+            </div>
           </div>
-          <div>
-            <span className="text-[10px] text-secondary-400 uppercase font-semibold block">Success</span>
-            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-              {action.numberOfSuccessJobs}
-            </span>
-          </div>
-          <div>
-            <span className="text-[10px] text-secondary-400 uppercase font-semibold block">Failed</span>
-            <span
-              className={cn(
-                'text-xs font-bold',
-                action.numberOfFailureJobs > 0
-                  ? 'text-rose-600 dark:text-rose-400'
-                  : 'text-secondary-400'
-              )}
-            >
-              {action.numberOfFailureJobs}
-            </span>
-          </div>
-          <div>
-            <span className="text-[10px] text-secondary-400 uppercase font-semibold block">Pending</span>
-            <span className="text-xs font-bold text-purple-600 dark:text-purple-400">
-              {action.numberOfPendingJobs}
-            </span>
-          </div>
+
+          <Chart
+            type="donut"
+            height={110}
+            showLegend={false}
+            centerValue={action.numberOfJobs}
+            centerLabel="Jobs"
+            emptyMessage="No jobs yet"
+            className="w-32 flex-shrink-0 p-1.5 border-0 shadow-none bg-secondary-50 dark:bg-secondary-900/60"
+            data={[
+              { label: 'Success', value: action.numberOfSuccessJobs, color: '#10b981' },
+              { label: 'Failed', value: action.numberOfFailureJobs, color: '#f43f5e' },
+              { label: 'Pending', value: action.numberOfPendingJobs, color: '#a855f7' },
+            ]}
+          />
         </div>
       </div>
 
