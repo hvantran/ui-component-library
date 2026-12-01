@@ -5,7 +5,7 @@ import { Card } from '../../atoms/Card';
 import { BreadcrumbItem } from '../../molecules/Breadcrumbs';
 import { Tabs } from '../../molecules/Tabs';
 import { DynamicForm } from '../../organisms/DynamicForm';
-import { FloatingActions } from '../../organisms/FloatingActions';
+import { FloatingActions } from '../../molecules/FloatingActions';
 import { PageHeader } from '../../organisms/PageHeader';
 
 export interface EntityDetailTemplateProps {

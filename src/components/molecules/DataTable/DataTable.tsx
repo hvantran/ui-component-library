@@ -4,9 +4,9 @@ import { ColumnActionMetadata, TableMetadata } from '../../../types/metadata';
 import { cn } from '../../../utils/cn';
 import { Skeleton } from '../../atoms/Skeleton';
 import { Tooltip } from '../../atoms/Tooltip';
-import { EmptyState } from '../../molecules/EmptyState';
-import { Pagination } from '../../molecules/Pagination';
-import { SearchBar } from '../../molecules/SearchBar';
+import { EmptyState } from '../EmptyState';
+import { Pagination } from '../Pagination';
+import { SearchBar } from '../SearchBar';
 
 export interface DataTableProps<T = any> extends TableMetadata<T> {
   className?: string;

@@ -5,7 +5,7 @@ import { Card } from '../../atoms/Card';
 import { BoardColumn } from './BoardColumn';
 
 const meta: Meta<typeof BoardColumn> = {
-  title: 'Organisms/BoardColumn',
+  title: 'Molecules/BoardColumn',
   component: BoardColumn,
   parameters: {
     layout: 'centered',

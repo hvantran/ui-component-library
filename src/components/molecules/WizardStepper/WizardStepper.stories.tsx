@@ -4,7 +4,7 @@ import { PropType, StepMetadata } from '../../../types/metadata';
 import { WizardStepper } from './WizardStepper';
 
 const meta: Meta<typeof WizardStepper> = {
-  title: 'Organisms/WizardStepper',
+  title: 'Molecules/WizardStepper',
   component: WizardStepper,
 };
 
