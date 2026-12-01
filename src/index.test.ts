@@ -40,6 +40,7 @@ import {
   StatCard,
   Switch,
   Tabs,
+  Terminal,
   Textarea,
   TextTruncate,
   ThemeProvider,
@@ -93,6 +94,7 @@ describe('ui-component-library entry', () => {
     expect(ViewModeToggle).toBeDefined();
     expect(StatCard).toBeDefined();
     expect(Combobox).toBeDefined();
+    expect(Terminal).toBeDefined();
   });
 
   it('exports organism components', () => {

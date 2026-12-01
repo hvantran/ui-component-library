@@ -1,17 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
-  Terminal,
+  Terminal as TerminalIcon,
   AlertTriangle,
   Clock,
-  Copy,
-  Check,
   Loader2,
-  ChevronDown,
-  ChevronRight,
 } from 'lucide-react';
 import { Modal } from '../../atoms/Modal';
 import { Button } from '../../atoms/Button';
 import { JobStatusBadge } from '../../molecules/JobStatusBadge';
+import { Terminal } from '../../molecules/Terminal';
 
 export interface ActionManagerDryRunResult {
   jobName?: string;
@@ -51,20 +48,9 @@ export const ActionManagerDryRunResultModal: React.FC<ActionManagerDryRunResultM
   result,
   requestError,
 }) => {
-  const [copiedSection, setCopiedSection] = useState<'output' | 'error' | null>(null);
-  const [stackExpanded, setStackExpanded] = useState(false);
-
   const formattedOutput = formatResultPayload(result?.result);
   const effectiveError = requestError || result?.errorMessage || '';
   const hasFailure = Boolean(requestError) || result?.status === 'FAILURE';
-
-  const handleCopy = (text: string, section: 'output' | 'error') => {
-    if (typeof navigator !== 'undefined' && navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(text);
-    }
-    setCopiedSection(section);
-    setTimeout(() => setCopiedSection(null), 2000);
-  };
 
   return (
     <Modal
@@ -73,7 +59,7 @@ export const ActionManagerDryRunResultModal: React.FC<ActionManagerDryRunResultM
       maxWidth="xl"
       title={
         <div className="flex items-center gap-3">
-          <Terminal className="w-5 h-5 text-primary-600" />
+          <TerminalIcon className="w-5 h-5 text-primary-600" />
           <span>Dry-Run Result</span>
           {!loading && result && <JobStatusBadge status={result.status} />}
           {!loading && !result && requestError && <JobStatusBadge status="FAILURE" />}
@@ -122,96 +108,35 @@ export const ActionManagerDryRunResultModal: React.FC<ActionManagerDryRunResultM
             </div>
           )}
 
-          {!hasFailure || formattedOutput ? (
-            <div className="rounded-lg border border-secondary-200 dark:border-secondary-800 overflow-hidden">
-              <div className="flex items-center justify-between px-3 py-2 bg-secondary-50 dark:bg-secondary-900/60 border-b border-secondary-200 dark:border-secondary-800">
-                <div className="flex items-center gap-2 text-sm font-medium text-secondary-900 dark:text-white">
-                  <Terminal className="w-4 h-4 text-primary-600" />
-                  <span>Output</span>
-                </div>
-                {formattedOutput && (
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(formattedOutput, 'output')}
-                    className="inline-flex items-center gap-1 text-xs text-secondary-600 hover:text-secondary-900 dark:text-secondary-300"
-                  >
-                    {copiedSection === 'output' ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                )}
-              </div>
-              <pre className="p-3 text-xs font-mono bg-secondary-50 dark:bg-secondary-900 text-secondary-900 dark:text-secondary-100 overflow-x-auto max-h-72 whitespace-pre-wrap break-words">
-                {formattedOutput || 'No output returned.'}
-              </pre>
-            </div>
-          ) : null}
+          {(!hasFailure || formattedOutput) && (
+            <Terminal
+              title="Output"
+              variant={hasFailure ? 'default' : 'success'}
+              content={formattedOutput}
+              emptyText="No output returned."
+            />
+          )}
 
           {hasFailure && (
-            <div className="rounded-lg border border-red-200 dark:border-red-900 overflow-hidden">
-              <div className="flex items-center justify-between px-3 py-2 bg-red-50 dark:bg-red-950/60 border-b border-red-200 dark:border-red-900">
-                <div className="flex items-center gap-2 text-sm font-medium text-red-900 dark:text-red-100">
-                  <AlertTriangle className="w-4 h-4 text-error-600" />
-                  <span>Error Details</span>
-                </div>
-                {effectiveError && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleCopy(
-                        result?.stackTrace ? `${effectiveError}\n\n${result.stackTrace}` : effectiveError,
-                        'error'
-                      )
-                    }
-                    className="inline-flex items-center gap-1 text-xs text-red-700 hover:text-red-900 dark:text-red-200"
-                  >
-                    {copiedSection === 'error' ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                )}
-              </div>
-              <pre className="p-3 text-xs font-mono bg-red-50 dark:bg-red-950 text-red-900 dark:text-red-100 overflow-x-auto max-h-60 whitespace-pre-wrap break-words">
-                {effectiveError || 'Dry run failed with an unknown error.'}
-              </pre>
-              {result?.stackTrace && (
-                <div className="border-t border-red-200 dark:border-red-900">
-                  <button
-                    type="button"
-                    onClick={() => setStackExpanded((prev) => !prev)}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-red-800 dark:text-red-200 bg-red-50/70 dark:bg-red-950/40 hover:bg-red-100/70"
-                  >
-                    {stackExpanded ? (
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    ) : (
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    )}
-                    <span>Stack Trace</span>
-                  </button>
-                  {stackExpanded && (
-                    <pre className="p-3 text-xs font-mono bg-red-50 dark:bg-red-950 text-red-900 dark:text-red-100 overflow-x-auto max-h-64 whitespace-pre-wrap break-words border-t border-red-200 dark:border-red-900">
-                      {result.stackTrace}
-                    </pre>
-                  )}
-                </div>
-              )}
-            </div>
+            <Terminal
+              title="Error Details"
+              variant="error"
+              icon={<AlertTriangle className="w-3.5 h-3.5 text-rose-400" />}
+              content={effectiveError || 'Dry run failed with an unknown error.'}
+              maxHeightClassName="max-h-60"
+            />
+          )}
+
+          {hasFailure && result?.stackTrace && (
+            <Terminal
+              title="Stack Trace"
+              variant="error"
+              icon={<AlertTriangle className="w-3.5 h-3.5 text-rose-400" />}
+              content={result.stackTrace}
+              collapsible={true}
+              defaultExpanded={false}
+              maxHeightClassName="max-h-64"
+            />
           )}
         </div>
       )}
