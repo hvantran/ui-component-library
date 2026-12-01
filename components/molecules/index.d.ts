@@ -18,3 +18,8 @@ export * from './TimerDisplay';
 export * from './ThreeEggViewer';
 export * from './MathInput';
 export * from './Chart';
+export * from './DataTable';
+export * from './BoardColumn';
+export * from './BoardView';
+export * from './FloatingActions';
+export * from './WizardStepper';

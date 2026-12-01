@@ -1,6 +1,6 @@
 import { GenericActionMetadata, SpeedDialActionMetadata, TabMetadata } from '../../../types/metadata';
 import { BreadcrumbItem } from '../../molecules/Breadcrumbs';
-import { DataTableProps } from '../../organisms/DataTable';
+import { DataTableProps } from '../../molecules/DataTable';
 export interface EntitySummaryTemplateProps<T = any> {
     pageTitle: string;
     breadcrumbs?: BreadcrumbItem[];

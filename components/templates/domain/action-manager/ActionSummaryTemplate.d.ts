@@ -4,8 +4,8 @@ import { BreadcrumbItem } from '../../../molecules/Breadcrumbs';
 import { ActionManagerCardGridProps } from '../../../organisms/ActionManagerCardGrid';
 import { ActionManagerStatusFilterBarProps } from '../../../organisms/ActionManagerStatusFilterBar';
 import { ActionManagerWorkspaceProps } from '../../../organisms/ActionManagerWorkspace';
-import { DataTableProps } from '../../../organisms/DataTable';
-import { BoardViewProps } from '../../../organisms/BoardView';
+import { DataTableProps } from '../../../molecules/DataTable';
+import { BoardViewProps } from '../../../molecules/BoardView';
 export type ActionSummaryViewMode = 'workspace' | 'grid' | 'board' | 'list';
 export interface ActionSummaryTemplateProps<T = any> {
     pageTitle?: string;

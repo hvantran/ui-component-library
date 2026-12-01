@@ -1,6 +1,6 @@
 import { default as React } from '../../../../../node_modules/react';
 import { EntityDetailTemplateProps } from '../../EntityDetailTemplate';
-import { DataTableProps } from '../../../organisms/DataTable';
+import { DataTableProps } from '../../../molecules/DataTable';
 export interface ActionDetailTemplateProps extends Omit<EntityDetailTemplateProps, 'pageTitle'> {
     pageTitle?: string;
     jobsTableProps?: DataTableProps<any>;
