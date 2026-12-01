@@ -20,7 +20,7 @@ import { EmptyState } from '../../molecules/EmptyState';
 import { Chart } from '../../molecules/Chart';
 import { StatCard } from '../../molecules/StatCard';
 import { TextTruncate } from '../../molecules/TextTruncate';
-import { DataTable } from '../DataTable';
+import { DataTable } from '../../molecules/DataTable';
 import { PageHeader } from '../PageHeader';
 
 export interface StatisticsFailingJob {

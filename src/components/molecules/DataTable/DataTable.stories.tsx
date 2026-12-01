@@ -5,7 +5,7 @@ import { Badge } from '../../atoms/Badge';
 import { DataTable } from './DataTable';
 
 const meta: Meta<typeof DataTable> = {
-  title: 'Organisms/DataTable',
+  title: 'Molecules/DataTable',
   component: DataTable,
 };
 

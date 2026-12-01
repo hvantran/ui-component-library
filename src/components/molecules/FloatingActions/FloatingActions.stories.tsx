@@ -4,7 +4,7 @@ import React from 'react';
 import { FloatingActions } from './FloatingActions';
 
 const meta: Meta<typeof FloatingActions> = {
-  title: 'Organisms/FloatingActions',
+  title: 'Molecules/FloatingActions',
   component: FloatingActions,
 };
 

@@ -17,9 +17,9 @@ import {
   ActionManagerWorkspace,
   ActionManagerWorkspaceProps,
 } from '../../../organisms/ActionManagerWorkspace';
-import { DataTable, DataTableProps } from '../../../organisms/DataTable';
-import { BoardView, BoardViewProps } from '../../../organisms/BoardView';
-import { FloatingActions } from '../../../organisms/FloatingActions';
+import { DataTable, DataTableProps } from '../../../molecules/DataTable';
+import { BoardView, BoardViewProps } from '../../../molecules/BoardView';
+import { FloatingActions } from '../../../molecules/FloatingActions';
 import { PageHeader } from '../../../organisms/PageHeader';
 
 export type ActionSummaryViewMode = 'workspace' | 'grid' | 'board' | 'list';

@@ -3,7 +3,7 @@ import React from 'react';
 import { StepMetadata } from '../../../types/metadata';
 import { cn } from '../../../utils/cn';
 import { Button } from '../../atoms/Button';
-import { DynamicForm } from '../DynamicForm';
+import { DynamicForm } from '../../organisms/DynamicForm';
 
 export interface WizardStepperProps {
   steps: StepMetadata[];

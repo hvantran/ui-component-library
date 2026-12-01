@@ -2,8 +2,8 @@ import { GenericActionMetadata, SpeedDialActionMetadata, TabMetadata } from '../
 import { cn } from '../../../utils/cn';
 import { BreadcrumbItem } from '../../molecules/Breadcrumbs';
 import { Tabs } from '../../molecules/Tabs';
-import { DataTable, DataTableProps } from '../../organisms/DataTable';
-import { FloatingActions } from '../../organisms/FloatingActions';
+import { DataTable, DataTableProps } from '../../molecules/DataTable';
+import { FloatingActions } from '../../molecules/FloatingActions';
 import { PageHeader } from '../../organisms/PageHeader';
 
 export interface EntitySummaryTemplateProps<T = any> {

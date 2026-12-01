@@ -1,7 +1,7 @@
 import React from 'react';
 import { EntityDetailTemplate, EntityDetailTemplateProps } from '../../EntityDetailTemplate';
 import { EntitySummaryTemplate } from '../../EntitySummaryTemplate';
-import { DataTableProps } from '../../../organisms/DataTable';
+import { DataTableProps } from '../../../molecules/DataTable';
 
 export interface ExtEndpointDetailsTemplateProps
   extends Omit<EntityDetailTemplateProps, 'pageTitle'> {
