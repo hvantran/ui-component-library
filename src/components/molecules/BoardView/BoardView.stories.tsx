@@ -5,7 +5,7 @@ import { Card } from '../../atoms/Card';
 import { BoardView } from './BoardView';
 
 const meta: Meta<typeof BoardView> = {
-  title: 'Organisms/BoardView',
+  title: 'Molecules/BoardView',
   component: BoardView,
   parameters: {
     layout: 'padded',

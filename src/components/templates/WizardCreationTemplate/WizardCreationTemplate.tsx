@@ -3,7 +3,7 @@ import { StepMetadata } from '../../../types/metadata';
 import { cn } from '../../../utils/cn';
 import { BreadcrumbItem } from '../../molecules/Breadcrumbs';
 import { PageHeader } from '../../organisms/PageHeader';
-import { WizardStepper } from '../../organisms/WizardStepper';
+import { WizardStepper } from '../../molecules/WizardStepper';
 
 export interface WizardCreationTemplateProps {
   pageTitle: string;

@@ -1,7 +1,7 @@
 import React from 'react';
 import { List, PlusCircle } from 'lucide-react';
 import { EntityDetailTemplate, EntityDetailTemplateProps } from '../../EntityDetailTemplate';
-import { DataTable, DataTableProps } from '../../../organisms/DataTable';
+import { DataTable, DataTableProps } from '../../../molecules/DataTable';
 
 export interface ActionDetailTemplateProps
   extends Omit<EntityDetailTemplateProps, 'pageTitle'> {
