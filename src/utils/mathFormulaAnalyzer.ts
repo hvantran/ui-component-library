@@ -135,7 +135,7 @@ const normalizeFormula = (formula: string): string => {
  */
 const extractOperators = (formula: string): string[] => {
   const operators: string[] = [];
-  const operatorRegex = /[\+\-x*/:]/;
+  const operatorRegex = /[+\-xX*/:]/;
   const expression = formula.replace(/=\s*(\?|\.\.\.|_.*)?$/, '');
 
   for (let i = 0; i < expression.length; i += 1) {
@@ -144,17 +144,9 @@ const extractOperators = (formula: string): string[] => {
       continue;
     }
 
-    // Treat unary minus as part of a number, not an arithmetic operator.
-    if (char === '-') {
-      let prevIndex = i - 1;
-      while (prevIndex >= 0 && expression[prevIndex] === ' ') {
-        prevIndex -= 1;
-      }
-
-      const prevChar = prevIndex >= 0 ? expression[prevIndex] : '';
-      if (!prevChar || prevChar === '(' || operatorRegex.test(prevChar)) {
-        continue;
-      }
+    if (!/[\d)]\s*$/.test(expression.slice(0, i))
+      || !/^\s*-?\s*[\d(]/.test(expression.slice(i + 1))) {
+      continue;
     }
 
     operators.push(char);

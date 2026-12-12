@@ -159,6 +159,23 @@ describe('ExamIntegrityQuestionPanel organism', () => {
     expect(html).toContain('flex-1 min-w-0 max-w-full');
   });
 
+  it('renders a written geometry question as a text answer, not a formula', () => {
+    const html = renderToString(
+      <ExamIntegrityQuestionPanel
+        questionNumber={5}
+        subject="Toán"
+        gradeLevel="Grade 3"
+        questionText="Quan sát hình vẽ bên và điền số thích hợp vào chỗ chấm: Hình vẽ bên có: ........... góc nhọn ........... góc vuông ........... góc tù"
+        questionType="ESSAY_SHORT"
+        selectedAnswer=""
+        onAnswerChange={() => {}}
+      />,
+    );
+
+    expect(html).toContain('<textarea');
+    expect(html).not.toContain('Final Answer');
+  });
+
   it('renders MCQ choice option image in standard view', () => {
     const html = renderToString(
       <ExamIntegrityQuestionPanel
