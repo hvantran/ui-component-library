@@ -64,6 +64,18 @@ export const EssayQuestion: Story = {
   },
 };
 
+export const GeometryWordQuestion: Story = {
+  args: {
+    questionNumber: 3,
+    subject: 'Toán',
+    gradeLevel: 'Grade 3',
+    questionText: 'Quan sát hình vẽ bên và điền số thích hợp vào chỗ chấm: Hình vẽ bên có: ........... góc nhọn ........... góc vuông ........... góc tù',
+    questionType: 'ESSAY_SHORT',
+    selectedAnswer: '',
+    onAnswerChange: () => {},
+  },
+};
+
 export const LoadingState: Story = {
   args: {
     questionNumber: 1,

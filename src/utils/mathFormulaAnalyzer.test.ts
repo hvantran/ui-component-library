@@ -119,7 +119,17 @@ describe('mathFormulaAnalyzer', () => {
       const parsed = analyzeFormula('a. Góc đỉnh: ...');
 
       expect(parsed.type).toBe('UNKNOWN');
-      expect(parsed.operatorCount).toBe(1);
+      expect(parsed.operatorCount).toBe(0);
+    });
+
+    it('does not count punctuation or letters in prose as arithmetic operators', () => {
+      expect(analyzeFormula('Quan sát hình vẽ bên và điền số thích hợp vào chỗ chấm: Hình vẽ bên có: ........... góc nhọn ........... góc vuông ........... góc tù').type).toBe('UNKNOWN');
+      expect(analyzeFormula('Xem hình 1: xác định 2 góc: ...').type).toBe('UNKNOWN');
+    });
+
+    it('classifies arithmetic after a prose instruction', () => {
+      expect(analyzeFormula('Tính: 6 + 3 - 2 = ?').type).toBe('COMPLEX_FORMULA');
+      expect(analyzeFormula('Tính: 25 + 17 = ?').type).toBe('SIMPLE_ADDITION');
     });
 
     it('strips question part prefixes like a, or a. before classifying', () => {
