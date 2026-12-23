@@ -16,6 +16,13 @@ export default meta;
 type Story = StoryObj<typeof ExamIntegrityStudentExamTemplate>;
 
 export const Default: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'The question uses the full workspace. Open Overview to access exam tools.',
+      },
+    },
+  },
   render: () => (
     <ExamIntegrityStudentExamTemplate
       headerSlot={

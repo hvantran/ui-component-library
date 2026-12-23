@@ -39,4 +39,17 @@ describe('ExamIntegrityStudentExamTemplate', () => {
     );
     expect(html).toContain('Custom Layout Content');
   });
+
+  it('keeps exam tools closed initially while offering an overview button', () => {
+    const html = renderToString(
+      <ExamIntegrityStudentExamTemplate
+        contentSlot={<div>Exam Questions</div>}
+        sidebarSlot={<div>Flagged Questions</div>}
+      />
+    );
+
+    expect(html).toContain('Exam Questions');
+    expect(html).toContain('Open exam tools and flagged questions');
+    expect(html).not.toContain('Flagged Questions</div>');
+  });
 });
