@@ -102,6 +102,7 @@ export const ExamIntegrityQuestionPickerModal: React.FC<
   const [isSelfSearching, setIsSelfSearching] = useState(false);
   const [fetchedSelectedQuestions, setFetchedSelectedQuestions] = useState<DraftQuestionDTO[]>([]);
   const [isSelfLoadingSelected, setIsSelfLoadingSelected] = useState(false);
+  const [selectedLoadError, setSelectedLoadError] = useState(false);
 
   useEffect(() => {
     if (!isModalOpen) return;
@@ -152,15 +153,19 @@ export const ExamIntegrityQuestionPickerModal: React.FC<
 
   // Self-fetch selected by IDs effect
   useEffect(() => {
-    if (!isModalOpen || !onFetchByIds || !showSelectedOnly || selectedIds.size === 0) return;
+    if (!isModalOpen || !onFetchByIds || selectedIds.size === 0) return;
     let isSubscribed = true;
     setIsSelfLoadingSelected(true);
+    setSelectedLoadError(false);
     onFetchByIds(Array.from(selectedIds))
       .then((res) => {
         if (isSubscribed) setFetchedSelectedQuestions(res ?? []);
       })
       .catch(() => {
-        if (isSubscribed) setFetchedSelectedQuestions([]);
+        if (isSubscribed) {
+          setFetchedSelectedQuestions([]);
+          setSelectedLoadError(true);
+        }
       })
       .finally(() => {
         if (isSubscribed) setIsSelfLoadingSelected(false);
@@ -169,7 +174,7 @@ export const ExamIntegrityQuestionPickerModal: React.FC<
     return () => {
       isSubscribed = false;
     };
-  }, [isModalOpen, onFetchByIds, showSelectedOnly, selectedIds]);
+  }, [isModalOpen, onFetchByIds, selectedIds]);
 
   const toggleSelection = (id: string) => {
     setSelectedIds((prev) => {
@@ -181,7 +186,7 @@ export const ExamIntegrityQuestionPickerModal: React.FC<
   };
 
   const handleSubmit = () => {
-    if (selectedIds.size === 0) return;
+    if (selectedIds.size === 0 || unsupportedSelected || unverifiedSelected) return;
     const selectedQuestionIds = Array.from(selectedIds);
 
     if (isEditMode) {
@@ -218,6 +223,12 @@ export const ExamIntegrityQuestionPickerModal: React.FC<
     ? fetchedSelectedQuestions
     : (selectedQuestionsOverride ?? activeQuestions.filter((q) => selectedIds.has(q.id)));
   const activeLoadingSelected = onFetchByIds ? isSelfLoadingSelected : externalIsLoadingSelected;
+  const unsupportedSelected = [...activeQuestions, ...activeSelectedQuestions]
+    .some((question) => selectedIds.has(question.id) && question.type?.startsWith('MATCHING_'));
+  const verifiedIds = new Set([...activeQuestions, ...activeSelectedQuestions].map((question) => question.id));
+  const unverifiedSelected = Boolean(onFetchByIds) && (
+    isSelfLoadingSelected || selectedLoadError || [...selectedIds].some((id) => !verifiedIds.has(id))
+  );
 
   const handleSearchChange = (val: string) => {
     if (onSearchQuestions) {
@@ -259,7 +270,7 @@ export const ExamIntegrityQuestionPickerModal: React.FC<
         type="button"
         variant="primary"
         onClick={handleSubmit}
-        disabled={isLoading || (!isEditMode && !title.trim()) || selectedIds.size === 0}
+        disabled={isLoading || (!isEditMode && !title.trim()) || selectedIds.size === 0 || unsupportedSelected || unverifiedSelected}
       >
         {isLoading
           ? isEditMode
@@ -281,6 +292,16 @@ export const ExamIntegrityQuestionPickerModal: React.FC<
       footer={footerActions}
     >
       <div>
+        {selectedLoadError && (
+          <p role="alert" className="mb-3 text-sm text-red-600">
+            Could not verify selected questions. Close and reopen the picker to retry.
+          </p>
+        )}
+        {!selectedLoadError && unverifiedSelected && !isSelfLoadingSelected && (
+          <p role="alert" className="mb-3 text-sm text-red-600">
+            Some selected questions could not be found.
+          </p>
+        )}
         {/* Exam metadata */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
           <div className="sm:col-span-2">
@@ -388,17 +409,21 @@ export const ExamIntegrityQuestionPickerModal: React.FC<
               <>
                 {displayedQuestions.map((q) => {
                   const selected = selectedIds.has(q.id);
+                  const unsupported = q.type?.startsWith('MATCHING_') ?? false;
                   const typeLabel = q.type ? (TYPE_LABELS[q.type] ?? q.type) : '—';
                   const typeBadge = q.type ? (TYPE_BADGE[q.type] ?? 'bg-gray-100 text-gray-500') : 'bg-gray-100 text-gray-500';
                   return (
                     <button
                       key={q.id}
                       type="button"
+                      disabled={unsupported && !selected}
+                      title={unsupported ? 'Matching questions are not supported in exams' : undefined}
                       onClick={() => toggleSelection(q.id)}
                       className={`w-full flex items-start gap-3 px-4 py-3 border-b border-gray-100 last:border-b-0 text-left transition-colors duration-100 ${
                         selected ? 'bg-blue-50' : 'hover:bg-gray-50'
                       }`}
                     >
+                      {unsupported && <span className="sr-only">Matching questions are not supported in exams</span>}
                       <span
                         className={`mt-0.5 flex-shrink-0 w-4 h-4 rounded border-2 transition-colors flex items-center justify-center ${
                           selected

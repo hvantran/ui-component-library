@@ -3,6 +3,7 @@ import { Modal } from '../../atoms/Modal';
 import { Button } from '../../atoms/Button';
 import { Select } from '../../atoms/Select';
 import { ExamIntegrityMcqOptionsForm } from '../ExamIntegrityMcqOptionsForm';
+import { ExamIntegrityMatchingEditor, validateMatchingQuestion } from '../ExamIntegrityMatchingEditor';
 import type { ExamIntegrityQuestionBankEditFormState } from '../ExamIntegrityQuestionBankEditCard';
 import { cn } from '../../../utils/cn';
 
@@ -28,6 +29,10 @@ const DEFAULT_TYPE_OPTIONS = [
   { value: 'MCQ', label: 'MCQ' },
   { value: 'ESSAY_SHORT', label: 'Essay (Short)' },
   { value: 'ESSAY_LONG', label: 'Essay (Long)' },
+  { value: 'MATCHING_1', label: 'Matching 1' },
+  { value: 'MATCHING_2', label: 'Matching 2' },
+  { value: 'MATCHING_3', label: 'Matching 3' },
+  { value: 'MATCHING_4', label: 'Matching 4' },
 ];
 
 const DEFAULT_POINTS_BY_TYPE: Record<string, number> = {
@@ -105,6 +110,13 @@ export const ExamIntegrityAddQuestionDialog: React.FC<
       setValidationError('Question content is required.');
       return;
     }
+    if (form.type.startsWith('MATCHING_')) {
+      const error = validateMatchingQuestion(form.matching);
+      if (error) {
+        setValidationError(error);
+        return;
+      }
+    }
     setValidationError(null);
     onSubmit(form);
   };
@@ -180,6 +192,12 @@ export const ExamIntegrityAddQuestionDialog: React.FC<
           onOptionChange={setOption}
           onOptionImageChange={setOptionImage}
           onCorrectAnswerChange={(val) => setField('correctAnswer', val)}
+        />
+      )}
+      {form.type.startsWith('MATCHING_') && (
+        <ExamIntegrityMatchingEditor
+          value={form.matching}
+          onChange={(matching) => setField('matching', matching)}
         />
       )}
 

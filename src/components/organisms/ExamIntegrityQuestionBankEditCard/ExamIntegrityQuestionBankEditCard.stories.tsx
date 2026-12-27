@@ -30,3 +30,24 @@ export const Default: Story = {
   },
 };
 
+export const Matching: Story = {
+  args: {
+    ...Default.args,
+    initialValues: {
+      content: 'Match the animals',
+      type: 'MATCHING_1',
+      difficulty: 'Medium',
+      options: [],
+      optionImages: [],
+      correctAnswer: '',
+      points: 2,
+      tags: '',
+      matching: {
+        leftParts: [{ id: 'l1', text: 'Cat' }],
+        rightParts: [{ id: 'r1', text: 'Animal' }],
+        correctLinks: [{ leftId: 'l1', rightId: 'r1' }],
+      },
+    },
+  },
+};
+

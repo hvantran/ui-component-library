@@ -36,5 +36,24 @@ describe('ExamIntegrityQuestionPickerModal organism', () => {
     expect(html).toContain('Calculate: 5 x 5 = ?');
     expect(html).toContain('Midterm Exam');
   });
+
+  it('marks matching questions unavailable for student exams', () => {
+    const html = renderToString(
+      <ExamIntegrityQuestionPickerModal
+        isOpen
+        onClose={() => {}}
+        questions={[{
+          id: 'm1',
+          questionNumber: 1,
+          content: 'Match the animals',
+          type: 'MATCHING_1',
+          points: 2,
+        }]}
+      />,
+    );
+
+    expect(html).toContain('Matching questions are not supported in exams');
+    expect(html).toMatch(/<button[^>]*disabled[^>]*>[\s\S]*Match the animals/);
+  });
 });
 

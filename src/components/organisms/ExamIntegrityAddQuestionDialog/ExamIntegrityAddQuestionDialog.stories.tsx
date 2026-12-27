@@ -21,3 +21,12 @@ export const Open: Story = {
   },
 };
 
+export const Matching: Story = {
+  args: {
+    isOpen: true,
+    onClose: () => {},
+    onSubmit: () => {},
+    initialValues: { type: 'MATCHING_1' },
+  },
+};
+
