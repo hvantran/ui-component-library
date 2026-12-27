@@ -32,3 +32,21 @@ export const Open: Story = {
   },
 };
 
+export const Matching: Story = {
+  args: {
+    isOpen: true,
+    onClose: () => {},
+    questions: [{
+      id: 'matching',
+      questionText: 'Match the animals',
+      questionType: 'MATCHING_1',
+      points: 2,
+      matching: {
+        leftParts: [{ id: 'l1', text: 'Cat' }],
+        rightParts: [{ id: 'r1', text: 'Animal' }],
+        correctLinks: [{ leftId: 'l1', rightId: 'r1' }],
+      },
+    }],
+  },
+};
+

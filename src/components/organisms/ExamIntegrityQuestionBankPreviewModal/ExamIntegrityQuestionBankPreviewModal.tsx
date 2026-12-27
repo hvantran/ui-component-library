@@ -3,7 +3,8 @@ import { Modal } from '../../atoms/Modal';
 import { Button } from '../../atoms/Button';
 import { Skeleton } from '../../atoms/Skeleton';
 import { ExamIntegrityQuestionPanel } from '../ExamIntegrityQuestionPanel';
-import type { QuestionOption, QuestionType } from '../../../types/examIntegrity';
+import { ExamIntegrityMatchingPreview } from '../ExamIntegrityMatchingPreview';
+import type { MatchingQuestion, QuestionOption, QuestionType } from '../../../types/examIntegrity';
 import { cn } from '../../../utils/cn';
 
 export interface QuestionBankPreviewItem {
@@ -15,7 +16,12 @@ export interface QuestionBankPreviewItem {
   options?: QuestionOption[];
   questionParts?: any[];
   imageData?: string;
+  matching?: MatchingQuestion | null;
+  points?: number;
 }
+
+const isMatchingLayout = (type?: string): type is 'MATCHING_1' | 'MATCHING_2' | 'MATCHING_3' | 'MATCHING_4' =>
+  type === 'MATCHING_1' || type === 'MATCHING_2' || type === 'MATCHING_3' || type === 'MATCHING_4';
 
 export interface ExamIntegrityQuestionBankPreviewModalProps {
   isOpen: boolean;
@@ -83,7 +89,27 @@ export const ExamIntegrityQuestionBankPreviewModal: React.FC<
 
           {questions.map((question, idx) => (
             <div key={question.id} className="overflow-x-auto pb-1">
-              <ExamIntegrityQuestionPanel
+              {isMatchingLayout(question.questionType) ? (
+                <div className="space-y-5 rounded-2xl border border-slate-200 border-l-4 border-l-sky-600 bg-white p-4 shadow-sm dark:border-slate-700 dark:border-l-sky-500 dark:bg-slate-900 sm:p-6">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-800 dark:bg-sky-950 dark:text-sky-200">
+                      Question {question.questionNumber || idx + 1}
+                    </span>
+                    <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      Matching · {question.points ?? 1} {(question.points ?? 1) === 1 ? 'point' : 'points'}
+                    </span>
+                  </div>
+                  <p className="whitespace-pre-wrap text-base font-semibold leading-relaxed text-slate-900 dark:text-slate-100">{question.questionText}</p>
+                  {question.imageData && <img src={question.imageData} alt="Question" className="max-h-40 max-w-full rounded-xl object-contain" />}
+                  {question.matching ? (
+                    <ExamIntegrityMatchingPreview
+                      matching={question.matching}
+                      layout={question.questionType}
+                      points={question.points ?? 1}
+                    />
+                  ) : <p role="alert">Matching data is missing.</p>}
+                </div>
+              ) : <ExamIntegrityQuestionPanel
                 questionNumber={question.questionNumber || idx + 1}
                 questionText={question.questionText}
                 questionStem={question.questionStem}
@@ -93,7 +119,7 @@ export const ExamIntegrityQuestionBankPreviewModal: React.FC<
                 selectedAnswer={selectedAnswers[question.id] ?? ''}
                 onAnswerChange={(answer) => onAnswerChange?.(question.id, answer)}
                 imageData={question.imageData}
-              />
+              />}
             </div>
           ))}
 

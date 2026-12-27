@@ -43,6 +43,13 @@ export const DefaultOpen: Story = {
         points: 2.0,
         truncated: false,
       },
+      {
+        id: 'q3',
+        questionNumber: 3,
+        content: 'Match the animals',
+        type: 'MATCHING_1',
+        points: 2,
+      },
     ],
   },
 };

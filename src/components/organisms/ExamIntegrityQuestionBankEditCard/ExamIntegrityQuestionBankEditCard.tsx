@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Button } from '../../atoms/Button';
 import { Select } from '../../atoms/Select';
 import { ExamIntegrityMcqOptionsForm } from '../ExamIntegrityMcqOptionsForm';
+import { ExamIntegrityMatchingEditor, validateMatchingQuestion } from '../ExamIntegrityMatchingEditor';
+import type { MatchingQuestion } from '../../../types/examIntegrity';
 import { cn } from '../../../utils/cn';
 
 export interface ExamIntegrityQuestionBankEditFormState {
@@ -14,6 +16,7 @@ export interface ExamIntegrityQuestionBankEditFormState {
   points: number;
   tags: string;
   imageData?: string;
+  matching?: MatchingQuestion | null;
 }
 
 export interface ExamIntegrityQuestionBankEditCardProps {
@@ -47,6 +50,7 @@ export const ExamIntegrityQuestionBankEditCard: React.FC<
   className,
 }) => {
   const [form, setForm] = useState<ExamIntegrityQuestionBankEditFormState>(initialValues);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   const setField = <K extends keyof ExamIntegrityQuestionBankEditFormState>(
     key: K,
@@ -109,6 +113,12 @@ export const ExamIntegrityQuestionBankEditCard: React.FC<
           onCorrectAnswerChange={(val) => setField('correctAnswer', val)}
         />
       )}
+      {form.type.startsWith('MATCHING_') && (
+        <ExamIntegrityMatchingEditor
+          value={form.matching}
+          onChange={(matching) => setField('matching', matching)}
+        />
+      )}
 
       {/* Points + Tags row */}
       <div className="flex gap-2 mb-3">
@@ -157,6 +167,7 @@ export const ExamIntegrityQuestionBankEditCard: React.FC<
       )}
 
       {/* Actions */}
+      {validationError && <p role="alert" className="text-sm text-red-600">{validationError}</p>}
       <div className="flex gap-2 justify-end">
         <Button variant="outlined" size="sm" onClick={onCancel} disabled={isSaving}>
           Cancel
@@ -164,7 +175,15 @@ export const ExamIntegrityQuestionBankEditCard: React.FC<
         <Button
           variant="primary"
           size="sm"
-          onClick={() => onSave(form)}
+          onClick={() => {
+            const error = form.type.startsWith('MATCHING_') ? validateMatchingQuestion(form.matching) : null;
+            if (error) {
+              setValidationError(error);
+              return;
+            }
+            setValidationError(null);
+            onSave(form);
+          }}
           disabled={isSaving}
         >
           {isSaving ? 'Saving…' : 'Save Changes'}

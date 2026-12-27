@@ -2,7 +2,26 @@
  * Domain types for Exam Integrity components
  */
 
-export type QuestionType = 'MCQ' | 'ESSAY_SHORT' | 'ESSAY_LONG';
+export type QuestionType =
+  | 'MCQ' | 'ESSAY_SHORT' | 'ESSAY_LONG'
+  | 'MATCHING_1' | 'MATCHING_2' | 'MATCHING_3' | 'MATCHING_4';
+
+export interface MatchingPart {
+  id: string;
+  text: string;
+  imageData?: string | null;
+}
+
+export interface MatchingLink {
+  leftId: string;
+  rightId: string;
+}
+
+export interface MatchingQuestion {
+  leftParts: MatchingPart[];
+  rightParts: MatchingPart[];
+  correctLinks: MatchingLink[];
+}
 
 export interface QuestionOption {
   key?: string;
@@ -59,6 +78,7 @@ export interface DraftQuestionDTO {
   ocrConfidence?: number;
   parserConfidence?: number;
   imageData?: string;
+  matching?: MatchingQuestion | null;
   pageNumber?: number;
   parserWarnings?: string[];
   reviewStatus?: 'PENDING' | 'APPROVED' | 'CORRECTED' | 'EXCLUDED';
