@@ -1,5 +1,5 @@
 import { default as React } from '../../../../node_modules/react';
-import { QuestionOption, QuestionType } from '../../../types/examIntegrity';
+import { MatchingQuestion, QuestionOption, QuestionType } from '../../../types/examIntegrity';
 export interface QuestionBankPreviewItem {
     id: string;
     questionNumber?: number;
@@ -9,6 +9,8 @@ export interface QuestionBankPreviewItem {
     options?: QuestionOption[];
     questionParts?: any[];
     imageData?: string;
+    matching?: MatchingQuestion | null;
+    points?: number;
 }
 export interface ExamIntegrityQuestionBankPreviewModalProps {
     isOpen: boolean;

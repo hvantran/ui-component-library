@@ -1,4 +1,5 @@
 import { default as React } from '../../../../node_modules/react';
+import { MatchingQuestion } from '../../../types/examIntegrity';
 export interface ExamIntegrityQuestionBankEditFormState {
     content: string;
     type: string;
@@ -9,6 +10,7 @@ export interface ExamIntegrityQuestionBankEditFormState {
     points: number;
     tags: string;
     imageData?: string;
+    matching?: MatchingQuestion | null;
 }
 export interface ExamIntegrityQuestionBankEditCardProps {
     idPrefix?: string;

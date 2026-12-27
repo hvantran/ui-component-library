@@ -32,6 +32,8 @@ export * from './ExamIntegrityCreateExamDialog';
 export * from './ExamIntegrityExamFilterBar';
 export * from './ExamIntegrityExamPreviewModal';
 export * from './ExamIntegrityMcqOptionsForm';
+export * from './ExamIntegrityMatchingEditor';
+export * from './ExamIntegrityMatchingPreview';
 export * from './ExamIntegrityQuestionBankCard';
 export * from './ExamIntegrityQuestionBankEditCard';
 export * from './ExamIntegrityQuestionBankFilterBar';
