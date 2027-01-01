@@ -4,6 +4,21 @@ import { renderToString } from 'react-dom/server';
 import { ExamIntegrityQuestionPanel } from './ExamIntegrityQuestionPanel';
 
 describe('ExamIntegrityQuestionPanel organism', () => {
+  it('lets users open the question image', () => {
+    const html = renderToString(
+      <ExamIntegrityQuestionPanel
+        questionNumber={1}
+        questionText="Look at the picture"
+        questionType="ESSAY_SHORT"
+        imageData="data:image/png;base64,question"
+        onAnswerChange={() => {}}
+      />,
+    );
+
+    expect(html).toContain('aria-label="View full image: Question"');
+    expect(html).toContain('src="data:image/png;base64,question"');
+  });
+
   it('renders elementary MCQ question with options', () => {
     const html = renderToString(
       <ExamIntegrityQuestionPanel

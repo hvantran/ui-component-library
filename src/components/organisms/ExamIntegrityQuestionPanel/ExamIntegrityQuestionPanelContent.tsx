@@ -1,6 +1,7 @@
 import React from 'react';
 import type { AnswerPart, QuestionOption, QuestionPart, QuestionType } from '../../../types/examIntegrity';
 import { MathQuestionInput } from '../../molecules/MathInput';
+import { ImageViewer } from '../../molecules/ImageViewer';
 import { analyzeFormula } from '../../../utils/mathFormulaAnalyzer';
 
 const DOTTED_LINE = '      ..................................................';
@@ -245,7 +246,7 @@ export const ExamIntegrityQuestionPanelContent: React.FC<
 
       {imageData && (
         <div className="mb-6 flex justify-center bg-slate-50 border border-slate-200 rounded-xl p-2 md:p-3">
-          <img src={imageData} alt="Question" className="max-h-72 object-contain rounded" />
+          <ImageViewer src={imageData} alt="Question" className="max-h-72 max-w-full object-contain rounded" />
         </div>
       )}
 

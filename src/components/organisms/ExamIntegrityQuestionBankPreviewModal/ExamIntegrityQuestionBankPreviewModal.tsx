@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal } from '../../atoms/Modal';
 import { Button } from '../../atoms/Button';
 import { Skeleton } from '../../atoms/Skeleton';
+import { ImageViewer } from '../../molecules/ImageViewer';
 import { ExamIntegrityQuestionPanel } from '../ExamIntegrityQuestionPanel';
 import { ExamIntegrityMatchingPreview } from '../ExamIntegrityMatchingPreview';
 import type { MatchingQuestion, QuestionOption, QuestionType } from '../../../types/examIntegrity';
@@ -100,7 +101,7 @@ export const ExamIntegrityQuestionBankPreviewModal: React.FC<
                     </span>
                   </div>
                   <p className="whitespace-pre-wrap text-base font-semibold leading-relaxed text-slate-900 dark:text-slate-100">{question.questionText}</p>
-                  {question.imageData && <img src={question.imageData} alt="Question" className="max-h-40 max-w-full rounded-xl object-contain" />}
+                  {question.imageData && <ImageViewer src={question.imageData} alt="Question" className="max-h-40 max-w-full rounded-xl object-contain" />}
                   {question.matching ? (
                     <ExamIntegrityMatchingPreview
                       matching={question.matching}
