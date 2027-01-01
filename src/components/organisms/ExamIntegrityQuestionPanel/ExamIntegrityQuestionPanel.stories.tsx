@@ -109,6 +109,26 @@ export const Grade1MultiPartMathQuestion: Story = {
   },
 };
 
+export const Grade1TrueFalseQuestion: Story = {
+  args: {
+    questionNumber: 3,
+    subject: 'Toán',
+    gradeLevel: 'Grade 1',
+    questionStem: 'Đúng ghi Đ, sai ghi S:',
+    questionText: 'Đúng ghi Đ, sai ghi S:',
+    questionType: 'ESSAY_SHORT',
+    questionParts: [
+      { key: 'A', prompt: '2 + 4 = 7 ...' },
+      { key: 'B', prompt: '6 + 4 - 3 = 7 ...' },
+      { key: 'C', prompt: '7 - 4 > 2 ...' },
+      { key: 'D', prompt: '7 - 5 + 4 < 3 + 4 ...' },
+    ],
+    selectedAnswerParts: [{ key: 'A', answer: 'S' }, { key: 'B', answer: 'Đ' }],
+    onAnswerChange: () => {},
+    onAnswerPartsChange: () => {},
+  },
+};
+
 const SAMPLE_GEOMETRY_CIRCLE =
   'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="%2338bdf8" stroke="%230284c7" stroke-width="4"/></svg>';
 

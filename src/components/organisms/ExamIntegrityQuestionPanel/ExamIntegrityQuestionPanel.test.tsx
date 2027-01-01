@@ -141,6 +141,51 @@ describe('ExamIntegrityQuestionPanel organism', () => {
     expect(html).toContain('3 + 5');
   });
 
+  it('uses text answers for each statement in a true-or-false question', () => {
+    const html = renderToString(
+      <ExamIntegrityQuestionPanel
+        questionNumber={3}
+        subject="Toán"
+        gradeLevel="Grade 1"
+        questionStem="Đúng ghi Đ, sai ghi S:"
+        questionText="Đúng ghi Đ, sai ghi S:"
+        questionType="ESSAY_SHORT"
+        questionParts={[
+          { key: 'A', prompt: '2 + 4 = 7 ...' },
+          { key: 'B', prompt: '6 + 4 - 3 = 7 ...' },
+          { key: 'C', prompt: '7 - 4 > 2 ...' },
+          { key: 'D', prompt: '7 - 5 + 4 < 3 + 4 ...' },
+        ]}
+        selectedAnswerParts={[{ key: 'A', answer: 'S' }, { key: 'B', answer: 'Đ' }]}
+        onAnswerChange={() => {}}
+        onAnswerPartsChange={() => {}}
+      />,
+    );
+
+    expect(html.match(/<textarea/g)).toHaveLength(4);
+    expect(html).toContain('>S</textarea>');
+    expect(html).toContain('>Đ</textarea>');
+    expect(html).not.toContain('Final Answer');
+    expect(html).not.toContain('data-testid="split-merge-arithmetic-input"');
+    expect(html).not.toContain('data-testid="bridge-ten-arithmetic-input"');
+  });
+
+  it('uses a text answer when the true-or-false instruction is in an unstructured question', () => {
+    const html = renderToString(
+      <ExamIntegrityQuestionPanel
+        questionNumber={3}
+        questionText={'Đúng ghi Đ, sai ghi S:\nA. 2 + 4 = 7 ...\nB. 6 + 4 - 3 = 7 ...'}
+        questionType="ESSAY_SHORT"
+        selectedAnswer="A. S; B. Đ"
+        onAnswerChange={() => {}}
+      />,
+    );
+
+    expect(html).toContain('<textarea');
+    expect(html).toContain('A. S; B. Đ');
+    expect(html).not.toContain('Final Answer');
+  });
+
   it('renders responsive Final Answer input in complex formula questions', () => {
     const html = renderToString(
       <ExamIntegrityQuestionPanel
