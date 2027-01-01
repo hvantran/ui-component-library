@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { X } from 'lucide-react';
 
 export interface ImageViewerProps {
   src: string;
@@ -38,10 +39,10 @@ export const ImageViewer: React.FC<ImageViewerProps> = ({ src, alt, className })
           <button
             type="button"
             aria-label="Close image preview"
-            className="rounded px-3 py-1 text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600"
+            className="rounded p-2 text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600"
             onClick={() => dialogRef.current?.close()}
           >
-            Close
+            <X aria-hidden="true" size={20} />
           </button>
         </div>
         <img src={src} alt={alt} className="h-[80vh] w-full object-contain" />

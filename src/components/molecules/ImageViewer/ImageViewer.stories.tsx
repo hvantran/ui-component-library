@@ -24,6 +24,33 @@ export const Default: Story = {
   render: (args) => <ImageViewer {...args} />,
 };
 
+export const Portrait: Story = {
+  args: {
+    src: `data:image/svg+xml,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="700"><rect width="300" height="700" fill="#dcfce7"/><rect x="50" y="100" width="200" height="500" fill="#16a34a"/></svg>',
+    )}`,
+    alt: 'Tall green rectangle',
+  },
+};
+
+export const WideLandscape: Story = {
+  args: {
+    src: `data:image/svg+xml,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250"><rect width="1000" height="250" fill="#fef3c7"/><rect x="100" y="50" width="800" height="150" fill="#d97706"/></svg>',
+    )}`,
+    alt: 'Wide orange rectangle',
+  },
+};
+
+export const LargeImage: Story = {
+  args: {
+    src: `data:image/svg+xml,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1600"><rect width="2400" height="1600" fill="#fce7f3"/><circle cx="1200" cy="800" r="600" fill="#db2777"/></svg>',
+    )}`,
+    alt: 'Large pink circle',
+  },
+};
+
 export const SmallImage: Story = {
   args: {
     src: `data:image/svg+xml,${encodeURIComponent(

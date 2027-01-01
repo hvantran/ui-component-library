@@ -37,7 +37,10 @@ describe('question image viewer', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Image preview' });
     expect(within(dialog).getByRole('img').getAttribute('src')).toBe('data:image/png;base64,question');
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Close image preview' }));
+    const closeButton = within(dialog).getByRole('button', { name: 'Close image preview' });
+    expect(closeButton.textContent).toBe('');
+    expect(closeButton.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    fireEvent.click(closeButton);
     expect(screen.queryByRole('dialog', { name: 'Image preview' })).toBeNull();
     expect(document.activeElement).toBe(trigger);
   });
