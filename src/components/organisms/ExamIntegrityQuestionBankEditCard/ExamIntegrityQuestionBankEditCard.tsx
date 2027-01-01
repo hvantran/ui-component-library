@@ -16,6 +16,7 @@ export interface ExamIntegrityQuestionBankEditFormState {
   points: number;
   tags: string;
   imageData?: string;
+  coloringEnabled?: boolean;
   matching?: MatchingQuestion | null;
 }
 
@@ -164,6 +165,16 @@ export const ExamIntegrityQuestionBankEditCard: React.FC<
             className="max-h-40 rounded-lg border border-gray-300 dark:border-gray-700"
           />
         </div>
+      )}
+      {form.imageData && (form.type === 'ESSAY_SHORT' || form.type === 'ESSAY_LONG') && (
+        <label className="flex items-center gap-2 mb-3 text-sm text-gray-700 dark:text-gray-300">
+          <input
+            type="checkbox"
+            checked={form.coloringEnabled ?? false}
+            onChange={(e) => setField('coloringEnabled', e.target.checked)}
+          />
+          Enable picture coloring
+        </label>
       )}
 
       {/* Actions */}

@@ -51,3 +51,21 @@ export const Matching: Story = {
   },
 };
 
+export const EssayWithPictureColoring: Story = {
+  args: {
+    ...Default.args,
+    initialValues: {
+      content: 'Color the picture',
+      type: 'ESSAY_SHORT',
+      difficulty: 'Medium',
+      options: [],
+      optionImages: [],
+      correctAnswer: '',
+      points: 2,
+      tags: '',
+      imageData: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100"%3E%3Ccircle cx="50" cy="50" r="40" fill="white" stroke="black"/%3E%3C/svg%3E',
+      coloringEnabled: true,
+    },
+  },
+};
+
