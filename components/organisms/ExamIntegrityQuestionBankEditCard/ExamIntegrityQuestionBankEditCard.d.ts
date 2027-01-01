@@ -10,6 +10,7 @@ export interface ExamIntegrityQuestionBankEditFormState {
     points: number;
     tags: string;
     imageData?: string;
+    coloringEnabled?: boolean;
     matching?: MatchingQuestion | null;
 }
 export interface ExamIntegrityQuestionBankEditCardProps {
