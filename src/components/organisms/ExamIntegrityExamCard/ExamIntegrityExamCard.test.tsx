@@ -41,4 +41,16 @@ describe('ExamIntegrityExamCard publication action', () => {
 
     expect(html).toMatch(/<button[^>]*disabled=""[^>]*>(?:(?!<\/button>).)*Publish/s);
   });
+
+  it('distinguishes publishing from unpublishing', () => {
+    const draft = renderToStaticMarkup(
+      <ExamIntegrityExamCard {...cardProps} status="DRAFT" onTogglePublication={vi.fn()} />,
+    );
+    const published = renderToStaticMarkup(
+      <ExamIntegrityExamCard {...cardProps} status="ACTIVE" onTogglePublication={vi.fn()} />,
+    );
+
+    expect(draft).toMatch(/<button[^>]*bg-blue-600[^>]*>(?:(?!<\/button>).)*Publish/s);
+    expect(published).toMatch(/<button[^>]*bg-amber-50[^>]*>(?:(?!<\/button>).)*Unpublish/s);
+  });
 });

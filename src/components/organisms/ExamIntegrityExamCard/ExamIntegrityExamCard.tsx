@@ -119,7 +119,7 @@ export const ExamIntegrityExamCard: React.FC<ExamIntegrityExamCardProps> = ({
         </Button>
         <Button
           type="button"
-          variant="ghost"
+          variant="secondary"
           size="sm"
           icon={<ListChecks size={13} />}
           iconPlacement="left"
@@ -130,7 +130,7 @@ export const ExamIntegrityExamCard: React.FC<ExamIntegrityExamCardProps> = ({
         </Button>
         <Button
           type="button"
-          variant="ghost"
+          variant="outlined"
           size="sm"
           icon={
             <RefreshCw
@@ -146,7 +146,7 @@ export const ExamIntegrityExamCard: React.FC<ExamIntegrityExamCardProps> = ({
         </Button>
         <Button
           type="button"
-          variant="ghost"
+          variant="outlined"
           size="sm"
           icon={<Download size={13} />}
           iconPlacement="left"
@@ -158,7 +158,7 @@ export const ExamIntegrityExamCard: React.FC<ExamIntegrityExamCardProps> = ({
         {onTogglePublication && (
           <Button
             type="button"
-            variant="ghost"
+            variant={isPublished ? 'warning' : 'primary'}
             size="sm"
             icon={isPublished ? <EyeOff size={13} /> : <Eye size={13} />}
             iconPlacement="left"
