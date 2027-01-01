@@ -1,6 +1,7 @@
 import React from 'react';
 import { Chip } from '../../atoms/Chip';
 import { Skeleton } from '../../atoms/Skeleton';
+import { ImageViewer } from '../../molecules/ImageViewer';
 import { AlertTriangle, Image as ImageIcon, Trash2 } from 'lucide-react';
 import type { DraftQuestionDTO } from '../../../types/examIntegrity';
 
@@ -319,7 +320,7 @@ export const ExamIntegrityQuestionDisplay: React.FC<ExamIntegrityQuestionDisplay
       >
         {hasImage && (
           <div className="mb-4">
-            <img
+            <ImageViewer
               src={questionImageData}
               alt="Question"
               className="max-h-48 max-w-full rounded border border-slate-200 object-contain"

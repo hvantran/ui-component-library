@@ -141,6 +141,16 @@ const SAMPLE_GEOMETRY_TRIANGLE =
 const SAMPLE_GEOMETRY_STAR =
   'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><polygon points="60,10 75,45 112,48 83,72 92,108 60,88 28,108 37,72 8,48 45,45" fill="%234ade80" stroke="%2316a34a" stroke-width="3"/></svg>';
 
+export const QuestionWithImage: Story = {
+  args: {
+    questionNumber: 1,
+    questionText: 'Describe the shape.',
+    questionType: 'ESSAY_SHORT',
+    imageData: SAMPLE_GEOMETRY_CIRCLE,
+    onAnswerChange: () => {},
+  },
+};
+
 export const MultipleChoiceWithOptionsImagesStandard: Story = {
   args: {
     questionNumber: 4,

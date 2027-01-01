@@ -40,6 +40,7 @@ export const Matching: Story = {
       id: 'matching',
       questionText: 'Match the animals',
       questionType: 'MATCHING_1',
+      imageData: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="120"%3E%3Ccircle cx="100" cy="60" r="50" fill="%230284c7"/%3E%3C/svg%3E',
       points: 2,
       matching: {
         leftParts: [{ id: 'l1', text: 'Cat' }],
