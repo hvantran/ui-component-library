@@ -55,6 +55,7 @@ const getDefaultForm = (): ExamIntegrityQuestionBankEditFormState => ({
   points: 0.5,
   tags: '',
   imageData: '',
+  coloringEnabled: false,
 });
 
 export const ExamIntegrityAddQuestionDialog: React.FC<
@@ -168,6 +169,9 @@ export const ExamIntegrityAddQuestionDialog: React.FC<
                 ...f,
                 type: nextType,
                 points: DEFAULT_POINTS_BY_TYPE[nextType] ?? f.points,
+                coloringEnabled: nextType === 'ESSAY_SHORT' || nextType === 'ESSAY_LONG'
+                  ? f.coloringEnabled
+                  : false,
               }));
             }}
             options={typeOptions}
@@ -248,6 +252,16 @@ export const ExamIntegrityAddQuestionDialog: React.FC<
             className="max-h-40 rounded-lg border border-gray-300 dark:border-gray-700"
           />
         </div>
+      )}
+      {form.imageData && (form.type === 'ESSAY_SHORT' || form.type === 'ESSAY_LONG') && (
+        <label className="flex items-center gap-2 mb-3 text-sm text-gray-700 dark:text-gray-300">
+          <input
+            type="checkbox"
+            checked={form.coloringEnabled ?? false}
+            onChange={(e) => setField('coloringEnabled', e.target.checked)}
+          />
+          Enable picture coloring
+        </label>
       )}
       {activeError && (
         <p className="text-xs mt-1 text-red-600 dark:text-red-400">{activeError}</p>
