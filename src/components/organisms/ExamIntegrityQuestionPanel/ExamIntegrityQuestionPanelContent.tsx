@@ -166,6 +166,8 @@ export const ExamIntegrityQuestionPanelContent: React.FC<
   const isMcq = questionType === 'MCQ';
   const isLongEssay = questionType === 'ESSAY_LONG';
   const hasStructuredEssay = !isMcq && (questionParts?.length ?? 0) > 0;
+  const isTrueFalseQuestion = /đúng\s+(?:thì\s+)?(?:ghi|viết|điền)\s+đ[\s,;:.-]+sai\s+(?:thì\s+)?(?:ghi|viết|điền)\s+s\b/iu
+    .test([questionStem, questionText].filter(Boolean).join(' '));
   const answerPartMap = new Map((selectedAnswerParts ?? []).map((part) => [part.key, part.answer]));
   const [isPlayingAudio, setIsPlayingAudio] = React.useState(false);
 
@@ -372,7 +374,7 @@ export const ExamIntegrityQuestionPanelContent: React.FC<
               {(() => {
                 const comparisonContext = [questionStem, questionText].filter(Boolean).join(' ');
                 const comparison = parseComparison(part.prompt, comparisonContext);
-                if (comparison && !isLongEssay) {
+                if (comparison && !isLongEssay && !isTrueFalseQuestion) {
                   return (
                     <ComparisonInput
                       left={comparison.left}
@@ -391,7 +393,7 @@ export const ExamIntegrityQuestionPanelContent: React.FC<
                   'SIMPLE_DIVISION',
                   'COMPLEX_FORMULA',
                 ].includes(partFormula.type);
-                return isMathPart && !isLongEssay ? (
+                return isMathPart && !isLongEssay && !isTrueFalseQuestion ? (
                   <MathQuestionInput
                     questionText={part.prompt}
                     value={answerPartMap.get(part.key) ?? ''}
@@ -418,7 +420,7 @@ export const ExamIntegrityQuestionPanelContent: React.FC<
           questionText,
           [questionStem, questionText].filter(Boolean).join(' '),
         );
-        if (singleComparison && !isLongEssay) {
+        if (singleComparison && !isLongEssay && !isTrueFalseQuestion) {
           return (
             <ComparisonInput
               left={singleComparison.left}
@@ -439,7 +441,7 @@ export const ExamIntegrityQuestionPanelContent: React.FC<
           'COMPLEX_FORMULA',
         ].includes(questionFormula.type);
 
-        if (isMathQuestion && !isLongEssay) {
+        if (isMathQuestion && !isLongEssay && !isTrueFalseQuestion) {
           return (
             <MathQuestionInput
               questionText={questionText}
