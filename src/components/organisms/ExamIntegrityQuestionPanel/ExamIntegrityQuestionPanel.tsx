@@ -1,5 +1,5 @@
 import React from 'react';
-import type { AnswerPart, QuestionOption, QuestionPart, QuestionType } from '../../../types/examIntegrity';
+import type { AnswerPart, PictureDrawing, QuestionOption, QuestionPart, QuestionType } from '../../../types/examIntegrity';
 import { Skeleton } from '../../atoms/Skeleton';
 import { ExamIntegrityStudentQuestionPanelHeader } from '../ExamIntegrityStudentQuestionPanelHeader';
 import { ExamIntegrityQuestionPanelContent } from './ExamIntegrityQuestionPanelContent';
@@ -21,6 +21,9 @@ export interface ExamIntegrityQuestionPanelProps {
   onAnswerPartsChange?: (parts: AnswerPart[]) => void;
   onFlag?: () => void;
   imageData?: string;
+  coloringEnabled?: boolean;
+  pictureDrawing?: PictureDrawing;
+  onPictureDrawingChange?: (drawing: PictureDrawing) => void;
   isLoading?: boolean;
 }
 
@@ -72,6 +75,9 @@ export const ExamIntegrityQuestionPanel: React.FC<ExamIntegrityQuestionPanelProp
   onAnswerPartsChange,
   onFlag,
   imageData,
+  coloringEnabled,
+  pictureDrawing,
+  onPictureDrawingChange,
   isLoading = false,
 }) => {
   const tone = resolveTone(gradeLevel);
@@ -148,6 +154,9 @@ export const ExamIntegrityQuestionPanel: React.FC<ExamIntegrityQuestionPanelProp
         onAnswerChange={onAnswerChange}
         onAnswerPartsChange={onAnswerPartsChange}
         imageData={imageData}
+        coloringEnabled={coloringEnabled}
+        pictureDrawing={pictureDrawing}
+        onPictureDrawingChange={onPictureDrawingChange}
         gradeLevel={gradeLevel}
         subject={subject}
       />

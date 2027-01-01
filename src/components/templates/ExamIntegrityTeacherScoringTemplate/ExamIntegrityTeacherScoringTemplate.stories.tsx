@@ -107,6 +107,25 @@ export const EmptyQueue: Story = {
   },
 };
 
+export const PictureAnswer: Story = {
+  args: {
+    queue: mockQueue,
+    selectedSessionId: 'session-1',
+    dashboard: {
+      ...mockDashboard,
+      scores: [{
+        ...mockDashboard.scores[0],
+        questionText: 'Color the circle.',
+        studentAnswer: '',
+        questionImageData: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="240" height="120"%3E%3Ccircle cx="120" cy="60" r="50" fill="white" stroke="black"/%3E%3C/svg%3E',
+        pictureDrawing: {
+          strokes: [{ color: '#2563eb', width: 0.01, points: [{ x: 0.3, y: 0.5 }, { x: 0.7, y: 0.5 }] }],
+        },
+      }],
+    },
+  },
+};
+
 export const LoadingQueue: Story = {
   args: {
     userName: 'Prof. Alexander Wright',

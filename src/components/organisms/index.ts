@@ -18,6 +18,7 @@ export * from './ExamIntegrityEggShop';
 export * from './ExamIntegrityPetHatchery';
 export * from './ExamIntegrityPetSkill';
 export * from './ExamIntegrityQuestionPanel';
+export * from './ExamIntegrityPictureColoring';
 export * from './ExamIntegrityResultsCelebration';
 export * from './ExamIntegrityQuestionDisplay';
 export * from './ExamIntegrityQuestionPickerModal';

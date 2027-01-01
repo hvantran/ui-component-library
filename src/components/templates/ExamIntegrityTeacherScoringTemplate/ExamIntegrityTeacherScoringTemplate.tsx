@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '../../atoms/Button';
 import { Card } from '../../atoms/Card';
 import { ConfirmationDialog } from '../../molecules/ConfirmationDialog';
+import { ExamIntegrityPictureColoring } from '../../organisms/ExamIntegrityPictureColoring';
+import type { PictureDrawing } from '../../../types/examIntegrity';
 import {
   ExamIntegrityTeacherDashboardTemplate,
   type ExamIntegrityDashboardSection,
@@ -25,6 +27,8 @@ export interface ExamIntegrityEssayScoreItem {
   maxPoints: number;
   earnedPoints?: number;
   studentAnswer?: string;
+  questionImageData?: string | null;
+  pictureDrawing?: PictureDrawing | null;
   correctAnswer?: string;
   status: string;
   explanation?: string;
@@ -266,8 +270,15 @@ export const ExamIntegrityTeacherScoringTemplate: React.FC<ExamIntegrityTeacherS
                               Student Answer
                             </div>
                             <div className="mt-2 whitespace-pre-wrap text-sm text-red-900 dark:text-red-200">
-                              {score.studentAnswer || '(No answer)'}
+                              {score.studentAnswer || (score.pictureDrawing?.strokes.length ? 'Picture response' : '(No answer)')}
                             </div>
+                            {score.questionImageData && (
+                              <ExamIntegrityPictureColoring
+                                imageData={score.questionImageData}
+                                drawing={score.pictureDrawing ?? { strokes: [] }}
+                                readOnly
+                              />
+                            )}
                           </div>
                           <div className="rounded-xl border border-green-100 dark:border-green-900/40 bg-green-50 dark:bg-green-950/20 p-4">
                             <div className="text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400">

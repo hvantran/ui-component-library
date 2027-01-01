@@ -1,5 +1,6 @@
 import React from 'react';
-import type { AnswerPart, QuestionOption, QuestionPart, QuestionType } from '../../../types/examIntegrity';
+import type { AnswerPart, PictureDrawing, QuestionOption, QuestionPart, QuestionType } from '../../../types/examIntegrity';
+import { ExamIntegrityPictureColoring } from '../ExamIntegrityPictureColoring';
 import { MathQuestionInput } from '../../molecules/MathInput';
 import { ImageViewer } from '../../molecules/ImageViewer';
 import { analyzeFormula } from '../../../utils/mathFormulaAnalyzer';
@@ -135,6 +136,9 @@ export interface ExamIntegrityQuestionPanelContentProps {
   onAnswerChange: (value: string) => void;
   onAnswerPartsChange?: (parts: AnswerPart[]) => void;
   imageData?: string;
+  coloringEnabled?: boolean;
+  pictureDrawing?: PictureDrawing;
+  onPictureDrawingChange?: (drawing: PictureDrawing) => void;
   gradeLevel?: string;
   subject?: string;
 }
@@ -161,6 +165,9 @@ export const ExamIntegrityQuestionPanelContent: React.FC<
   onAnswerChange,
   onAnswerPartsChange,
   imageData,
+  coloringEnabled,
+  pictureDrawing,
+  onPictureDrawingChange,
   gradeLevel,
   subject,
 }) => {
@@ -244,7 +251,15 @@ export const ExamIntegrityQuestionPanelContent: React.FC<
         </div>
       )}
 
-      {imageData && (
+      {imageData && coloringEnabled && (questionType === 'ESSAY_SHORT' || questionType === 'ESSAY_LONG') ? (
+        <ExamIntegrityPictureColoring
+          key={questionNumber}
+          imageData={imageData}
+          drawing={pictureDrawing ?? { strokes: [] }}
+          onChange={onPictureDrawingChange}
+          disabled={disabled}
+        />
+      ) : imageData && (
         <div className="mb-6 flex justify-center bg-slate-50 border border-slate-200 rounded-xl p-2 md:p-3">
           <ImageViewer src={imageData} alt="Question" className="max-h-72 max-w-full object-contain rounded" />
         </div>

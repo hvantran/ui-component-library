@@ -1,4 +1,6 @@
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import type { PictureDrawing } from '../../../types/examIntegrity';
 import { ExamIntegrityQuestionPanel } from './ExamIntegrityQuestionPanel';
 
 const meta: Meta<typeof ExamIntegrityQuestionPanel> = {
@@ -61,6 +63,26 @@ export const EssayQuestion: Story = {
     selectedAnswer: '',
     onAnswerChange: () => {},
     onFlag: () => {},
+  },
+};
+
+export const ColoringQuestion: Story = {
+  render: () => {
+    const [drawing, setDrawing] = useState<PictureDrawing>({ strokes: [] });
+    const [answer, setAnswer] = useState('');
+    return (
+      <ExamIntegrityQuestionPanel
+        questionNumber={1}
+        questionText="Color the circle."
+        questionType="ESSAY_SHORT"
+        imageData={'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="240" height="120"%3E%3Ccircle cx="120" cy="60" r="50" fill="white" stroke="black"/%3E%3C/svg%3E'}
+        coloringEnabled
+        pictureDrawing={drawing}
+        onPictureDrawingChange={setDrawing}
+        selectedAnswer={answer}
+        onAnswerChange={setAnswer}
+      />
+    );
   },
 };
 

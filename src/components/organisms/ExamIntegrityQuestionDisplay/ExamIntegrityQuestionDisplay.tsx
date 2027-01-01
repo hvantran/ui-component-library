@@ -171,6 +171,7 @@ export interface ExamIntegrityQuestionDisplayProps {
   questionImageData?: string;
   onQuestionImageUpload?: (file: File) => void;
   onQuestionImageRemove?: () => void;
+  onColoringEnabledChange?: (enabled: boolean) => void;
   selectedCorrectAnswer?: string;
   onCorrectAnswerChange?: (value: string) => void;
   onCorrectAnswerBlur?: () => void;
@@ -186,6 +187,7 @@ export const ExamIntegrityQuestionDisplay: React.FC<ExamIntegrityQuestionDisplay
   questionImageData,
   onQuestionImageUpload,
   onQuestionImageRemove,
+  onColoringEnabledChange,
   selectedCorrectAnswer,
   onCorrectAnswerChange,
   onCorrectAnswerBlur,
@@ -326,6 +328,16 @@ export const ExamIntegrityQuestionDisplay: React.FC<ExamIntegrityQuestionDisplay
               className="max-h-48 max-w-full rounded border border-slate-200 object-contain"
             />
           </div>
+        )}
+        {hasImage && onColoringEnabledChange && (q.type === 'ESSAY_SHORT' || q.type === 'ESSAY_LONG') && (
+          <label className="mb-4 flex items-center gap-2 text-sm text-slate-700">
+            <input
+              type="checkbox"
+              checked={q.coloringEnabled ?? false}
+              onChange={(event) => onColoringEnabledChange(event.target.checked)}
+            />
+            Enable picture coloring
+          </label>
         )}
 
         {q.type === 'MCQ' ? (

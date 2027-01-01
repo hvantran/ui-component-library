@@ -4,6 +4,19 @@ import { renderToString } from 'react-dom/server';
 import { ExamIntegrityQuestionDisplay } from './ExamIntegrityQuestionDisplay';
 
 describe('ExamIntegrityQuestionDisplay organism', () => {
+  it('offers coloring only for written questions with an image', () => {
+    const render = (type: 'ESSAY_SHORT' | 'MCQ', questionImageData?: string) => renderToString(
+      <ExamIntegrityQuestionDisplay
+        index={0}
+        question={{ id: 'q', questionNumber: 1, content: 'Color', type, points: 1 }}
+        questionImageData={questionImageData}
+        onColoringEnabledChange={() => {}}
+      />,
+    );
+    expect(render('ESSAY_SHORT', 'image')).toContain('Enable picture coloring');
+    expect(render('MCQ', 'image')).not.toContain('Enable picture coloring');
+    expect(render('ESSAY_SHORT')).not.toContain('Enable picture coloring');
+  });
   it('lets reviewers open the question image', () => {
     const html = renderToString(
       <ExamIntegrityQuestionDisplay

@@ -4,6 +4,23 @@ import { renderToString } from 'react-dom/server';
 import { ExamIntegrityQuestionPanel } from './ExamIntegrityQuestionPanel';
 
 describe('ExamIntegrityQuestionPanel organism', () => {
+  it('only provides drawing tools for enabled written picture questions', () => {
+    const render = (questionType: 'MCQ' | 'ESSAY_SHORT', coloringEnabled: boolean) => renderToString(
+      <ExamIntegrityQuestionPanel
+        questionNumber={1}
+        questionText="Color the picture"
+        questionType={questionType}
+        imageData="image"
+        coloringEnabled={coloringEnabled}
+        pictureDrawing={{ strokes: [] }}
+        onPictureDrawingChange={() => {}}
+        onAnswerChange={() => {}}
+      />,
+    );
+    expect(render('ESSAY_SHORT', true)).toContain('Picture coloring tools');
+    expect(render('ESSAY_SHORT', false)).not.toContain('Picture coloring tools');
+    expect(render('MCQ', true)).not.toContain('Picture coloring tools');
+  });
   it('lets users open the question image', () => {
     const html = renderToString(
       <ExamIntegrityQuestionPanel
