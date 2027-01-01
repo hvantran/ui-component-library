@@ -1,5 +1,5 @@
 import { default as React } from '../../../../node_modules/react';
-import { AnswerPart, QuestionOption, QuestionPart, QuestionType } from '../../../types/examIntegrity';
+import { AnswerPart, PictureDrawing, QuestionOption, QuestionPart, QuestionType } from '../../../types/examIntegrity';
 export declare function parseComparison(prompt: string, _contextText?: string): {
     left: string;
     right: string;
@@ -17,6 +17,9 @@ export interface ExamIntegrityQuestionPanelContentProps {
     onAnswerChange: (value: string) => void;
     onAnswerPartsChange?: (parts: AnswerPart[]) => void;
     imageData?: string;
+    coloringEnabled?: boolean;
+    pictureDrawing?: PictureDrawing;
+    onPictureDrawingChange?: (drawing: PictureDrawing) => void;
     gradeLevel?: string;
     subject?: string;
 }

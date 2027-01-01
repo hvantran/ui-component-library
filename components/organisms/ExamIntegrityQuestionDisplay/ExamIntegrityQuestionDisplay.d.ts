@@ -10,6 +10,7 @@ export interface ExamIntegrityQuestionDisplayProps {
     questionImageData?: string;
     onQuestionImageUpload?: (file: File) => void;
     onQuestionImageRemove?: () => void;
+    onColoringEnabledChange?: (enabled: boolean) => void;
     selectedCorrectAnswer?: string;
     onCorrectAnswerChange?: (value: string) => void;
     onCorrectAnswerBlur?: () => void;

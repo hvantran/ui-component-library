@@ -1,5 +1,5 @@
 import { default as React } from '../../../../node_modules/react';
-import { AnswerPart, QuestionOption, QuestionPart, QuestionType } from '../../../types/examIntegrity';
+import { AnswerPart, PictureDrawing, QuestionOption, QuestionPart, QuestionType } from '../../../types/examIntegrity';
 export interface ExamIntegrityQuestionPanelProps {
     questionNumber: number;
     subject?: string;
@@ -17,6 +17,9 @@ export interface ExamIntegrityQuestionPanelProps {
     onAnswerPartsChange?: (parts: AnswerPart[]) => void;
     onFlag?: () => void;
     imageData?: string;
+    coloringEnabled?: boolean;
+    pictureDrawing?: PictureDrawing;
+    onPictureDrawingChange?: (drawing: PictureDrawing) => void;
     isLoading?: boolean;
 }
 /**

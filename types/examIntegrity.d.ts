@@ -30,6 +30,18 @@ export interface AnswerPart {
     key: string;
     answer: string;
 }
+export interface DrawingPoint {
+    x: number;
+    y: number;
+}
+export interface DrawingStroke {
+    color: string;
+    width: number;
+    points: DrawingPoint[];
+}
+export interface PictureDrawing {
+    strokes: DrawingStroke[];
+}
 export interface RubricDTO {
     keywords?: string[];
     expectedSteps?: string[];
@@ -49,6 +61,7 @@ export interface QuestionSummaryDTO {
     questionParts?: QuestionPart[];
     truncated: boolean;
     imageData?: string;
+    coloringEnabled?: boolean;
 }
 export interface DraftQuestionDTO {
     id: string;
@@ -66,6 +79,7 @@ export interface DraftQuestionDTO {
     ocrConfidence?: number;
     parserConfidence?: number;
     imageData?: string;
+    coloringEnabled?: boolean;
     matching?: MatchingQuestion | null;
     pageNumber?: number;
     parserWarnings?: string[];

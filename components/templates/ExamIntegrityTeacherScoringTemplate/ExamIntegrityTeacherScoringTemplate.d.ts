@@ -1,4 +1,5 @@
 import { default as React } from '../../../../node_modules/react';
+import { PictureDrawing } from '../../../types/examIntegrity';
 import { ExamIntegrityDashboardSection, ExamIntegrityNavDockMode } from '../ExamIntegrityTeacherDashboardTemplate';
 export interface ExamIntegrityScoringQueueItem {
     sessionId: string;
@@ -16,6 +17,8 @@ export interface ExamIntegrityEssayScoreItem {
     maxPoints: number;
     earnedPoints?: number;
     studentAnswer?: string;
+    questionImageData?: string | null;
+    pictureDrawing?: PictureDrawing | null;
     correctAnswer?: string;
     status: string;
     explanation?: string;
