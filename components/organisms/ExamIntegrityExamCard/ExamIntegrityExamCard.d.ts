@@ -12,6 +12,8 @@ export interface ExamIntegrityExamCardProps {
     isUpdatingQuestions?: boolean;
     onExport: () => void;
     isExporting?: boolean;
+    onTogglePublication?: () => void;
+    isUpdatingPublication?: boolean;
     onDelete: () => void;
     onSyncQuestions: (examId: string, title: string) => void;
     isSyncingQuestions?: boolean;
