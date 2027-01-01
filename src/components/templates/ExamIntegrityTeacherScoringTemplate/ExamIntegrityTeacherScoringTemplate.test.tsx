@@ -39,6 +39,22 @@ describe('ExamIntegrityTeacherScoringTemplate', () => {
     ],
   };
 
+  it('displays the submitted picture drawing for manual grading', () => {
+    const dashboard = {
+      ...mockDashboard,
+      scores: [{
+        ...mockDashboard.scores[0],
+        questionImageData: 'image',
+        pictureDrawing: { strokes: [{ color: '#ff0000', width: 0.01, points: [{ x: 0.5, y: 0.5 }] }] },
+      }],
+    };
+    const html = renderToString(<ExamIntegrityTeacherScoringTemplate
+      queue={mockQueue} selectedSessionId="session-1" dashboard={dashboard} />);
+    expect(html).toContain('Submitted picture coloring');
+    expect(html).toContain('#ff0000');
+    expect(html).not.toContain('Picture coloring tools');
+  });
+
   it('renders queue item, scoring dashboard, and action buttons', () => {
     const html = renderToString(
       <ExamIntegrityTeacherScoringTemplate

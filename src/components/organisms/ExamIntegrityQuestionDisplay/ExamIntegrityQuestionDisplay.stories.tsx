@@ -68,6 +68,24 @@ export const EssayWithRubric: Story = {
   },
 };
 
+export const ColoringQuestion: Story = {
+  args: {
+    index: 0,
+    question: {
+      id: 'coloring-question',
+      questionNumber: 1,
+      content: 'Color the circle.',
+      type: 'ESSAY_SHORT',
+      points: 1,
+      parserConfidence: 1,
+      truncated: false,
+      coloringEnabled: true,
+    },
+    questionImageData: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="240" height="120"%3E%3Ccircle cx="120" cy="60" r="50" fill="white" stroke="black"/%3E%3C/svg%3E',
+    onColoringEnabledChange: () => {},
+  },
+};
+
 export const MultipleChoiceWithOptionsImages: Story = {
   args: {
     index: 3,
