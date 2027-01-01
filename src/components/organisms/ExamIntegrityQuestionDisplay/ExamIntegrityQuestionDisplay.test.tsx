@@ -17,6 +17,26 @@ describe('ExamIntegrityQuestionDisplay organism', () => {
     expect(render('MCQ', 'image')).not.toContain('Enable picture coloring');
     expect(render('ESSAY_SHORT')).not.toContain('Enable picture coloring');
   });
+  it('lets reviewers open the question image', () => {
+    const html = renderToString(
+      <ExamIntegrityQuestionDisplay
+        index={0}
+        question={{
+          id: 'q-1',
+          questionNumber: 1,
+          content: 'Look at the picture',
+          type: 'MCQ',
+          points: 1,
+          parserConfidence: 1,
+          truncated: false,
+        }}
+        questionImageData="data:image/png;base64,question"
+      />,
+    );
+
+    expect(html).toContain('aria-label="View full image: Question"');
+    expect(html).toContain('src="data:image/png;base64,question"');
+  });
 
   it('renders question content and MCQ options', () => {
     const html = renderToString(

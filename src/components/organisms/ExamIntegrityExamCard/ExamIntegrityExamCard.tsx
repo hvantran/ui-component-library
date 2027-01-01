@@ -4,6 +4,7 @@ import {
   BookOpen,
   Star,
   Eye,
+  EyeOff,
   ListChecks,
   RefreshCw,
   Trash2,
@@ -27,6 +28,8 @@ export interface ExamIntegrityExamCardProps {
   isUpdatingQuestions?: boolean;
   onExport: () => void;
   isExporting?: boolean;
+  onTogglePublication?: () => void;
+  isUpdatingPublication?: boolean;
   onDelete: () => void;
   onSyncQuestions: (examId: string, title: string) => void;
   isSyncingQuestions?: boolean;
@@ -46,6 +49,8 @@ export const ExamIntegrityExamCard: React.FC<ExamIntegrityExamCardProps> = ({
   isUpdatingQuestions = false,
   onExport,
   isExporting = false,
+  onTogglePublication,
+  isUpdatingPublication = false,
   onDelete,
   onSyncQuestions,
   isSyncingQuestions = false,
@@ -114,7 +119,7 @@ export const ExamIntegrityExamCard: React.FC<ExamIntegrityExamCardProps> = ({
         </Button>
         <Button
           type="button"
-          variant="ghost"
+          variant="secondary"
           size="sm"
           icon={<ListChecks size={13} />}
           iconPlacement="left"
@@ -125,7 +130,7 @@ export const ExamIntegrityExamCard: React.FC<ExamIntegrityExamCardProps> = ({
         </Button>
         <Button
           type="button"
-          variant="ghost"
+          variant="outlined"
           size="sm"
           icon={
             <RefreshCw
@@ -141,7 +146,7 @@ export const ExamIntegrityExamCard: React.FC<ExamIntegrityExamCardProps> = ({
         </Button>
         <Button
           type="button"
-          variant="ghost"
+          variant="outlined"
           size="sm"
           icon={<Download size={13} />}
           iconPlacement="left"
@@ -150,6 +155,19 @@ export const ExamIntegrityExamCard: React.FC<ExamIntegrityExamCardProps> = ({
         >
           {isExporting ? 'Exporting…' : 'Export JSON'}
         </Button>
+        {onTogglePublication && (
+          <Button
+            type="button"
+            variant={isPublished ? 'warning' : 'primary'}
+            size="sm"
+            icon={isPublished ? <EyeOff size={13} /> : <Eye size={13} />}
+            iconPlacement="left"
+            onClick={onTogglePublication}
+            disabled={isUpdatingPublication}
+          >
+            {isPublished ? 'Unpublish' : 'Publish'}
+          </Button>
+        )}
         <Button
           type="button"
           variant="danger"
