@@ -1,6 +1,7 @@
 export * from './FormField';
 export * from './Breadcrumbs';
 export * from './ConfirmationDialog';
+export * from './ImageViewer';
 export * from './TextTruncate';
 export * from './SearchBar';
 export * from './Pagination';
