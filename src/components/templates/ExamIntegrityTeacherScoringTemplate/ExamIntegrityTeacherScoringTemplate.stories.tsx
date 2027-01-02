@@ -43,7 +43,7 @@ const mockDashboard: ExamIntegrityScoringDashboard = {
         'Light hits chlorophyll in photosystem II, releasing electrons that travel through the electron transport chain to generate ATP and NADPH.',
       correctAnswer:
         'Photons excite electrons in PSII and PSI, driving photophosphorylation and proton gradient creation across the thylakoid membrane to synthesize ATP via ATP synthase and reduce NADP+ to NADPH.',
-      status: 'PENDING_REVIEW',
+      status: 'PENDING_ESSAY',
       explanation: 'Good explanation of the general flow; could detail proton gradient mechanism.',
     },
     {
@@ -57,7 +57,7 @@ const mockDashboard: ExamIntegrityScoringDashboard = {
         'Aerobic uses oxygen and makes more ATP in the mitochondria. Anaerobic fermentation makes lactic acid or ethanol with only 2 ATP.',
       correctAnswer:
         'Aerobic respiration involves glycolysis, Krebs cycle, and oxidative phosphorylation yielding ~36-38 ATP. Anaerobic fermentation stops at glycolysis yielding 2 net ATP and regenerates NAD+ via lactate or alcohol pathways.',
-      status: 'PENDING_REVIEW',
+      status: 'CORRECT',
       explanation: '',
     },
   ],
@@ -121,6 +121,21 @@ export const PictureAnswer: Story = {
         pictureDrawing: {
           strokes: [{ color: '#2563eb', width: 0.01, points: [{ x: 0.3, y: 0.5 }, { x: 0.7, y: 0.5 }] }],
         },
+      }],
+    },
+  },
+};
+
+export const QuestionAndAnswerImages: Story = {
+  args: {
+    queue: mockQueue,
+    selectedSessionId: 'session-1',
+    dashboard: {
+      ...mockDashboard,
+      scores: [{
+        ...mockDashboard.scores[0],
+        questionImageData: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="240" height="120"%3E%3Ccircle cx="120" cy="60" r="50" fill="%2393c5fd"/%3E%3C/svg%3E',
+        studentAnswer: 'My answer: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII=',
       }],
     },
   },
